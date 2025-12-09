@@ -66,6 +66,7 @@ variables:
   POSTGRES_USER: "test_user"
   POSTGRES_PASSWORD: "test_password"
   COVERAGE_THRESHOLD: $[[ inputs.coverage_threshold ]]
+  SKIP_BUILD: $[[ inputs.skip_build ]]
 
 cache:
   key: ${CI_COMMIT_REF_SLUG}
@@ -307,7 +308,7 @@ build:docker:
         docker push $CI_REGISTRY_IMAGE:develop
       fi
   rules:
-    - if: $[[ inputs.skip_build ]] == "true"
+    - if: $SKIP_BUILD == "true"
       when: never
     - if: $CI_COMMIT_BRANCH == "main"
     - if: $CI_COMMIT_BRANCH == "develop"
@@ -410,7 +411,7 @@ rollback:production:
     - echo "Previous image would be restored here"
   environment:
     name: production
-    action: rollback
+    action: start
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
       when: manual
