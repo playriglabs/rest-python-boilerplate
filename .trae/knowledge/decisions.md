@@ -1,6 +1,6 @@
 # Architecture Decisions Knowledge Base
 
-**Last Updated:** 2024-01-15  
+**Last Updated:** 2024-01-15
 **Project:** Python Backend API Template
 
 ## Key Decisions
@@ -12,15 +12,18 @@
 **Date:** 2024-01-15
 
 **Rationale:**
+
 - FastAPI convention
 - More intuitive for web applications
 - Easier for developers familiar with FastAPI
 - Matches reference project structure
 
 **Alternatives Considered:**
+
 - `src/` - More Python packaging standard, but less intuitive for web apps
 
 **Impact:**
+
 - All imports use `app.` prefix
 - Matches FastAPI ecosystem patterns
 - Easier onboarding for new developers
@@ -34,12 +37,14 @@
 **Date:** 2024-01-15
 
 **Rationale:**
+
 - Prevents connection on import
 - Allows testing without database
 - Better error handling
 - More flexible configuration
 
 **Implementation:**
+
 ```python
 engine: AsyncEngine | None = None
 
@@ -51,9 +56,11 @@ def get_engine() -> AsyncEngine:
 ```
 
 **Alternatives Considered:**
+
 - Eager initialization - Simpler but less flexible
 
 **Impact:**
+
 - Can import app without database connection
 - Better for testing
 - More control over connection lifecycle
@@ -67,21 +74,25 @@ def get_engine() -> AsyncEngine:
 **Date:** 2024-01-15
 
 **Rationale:**
+
 - Better performance
 - Non-blocking operations
 - Modern Python best practice
 - Required for FastAPI
 
 **Scope:**
+
 - Database operations
 - External API calls
 - File operations
 - Cache operations
 
 **Alternatives Considered:**
+
 - Synchronous operations - Simpler but less performant
 
 **Impact:**
+
 - All database code is async
 - All services are async
 - Better scalability
@@ -95,23 +106,27 @@ def get_engine() -> AsyncEngine:
 **Date:** 2024-01-15
 
 **Rationale:**
+
 - Clear separation of concerns
 - Easy to test
 - Maintainable
 - Scalable
 
 **Layer Responsibilities:**
+
 - API: HTTP handling
 - Service: Business logic
 - Repository: Data access
 - Model: Data representation
 
 **Alternatives Considered:**
+
 - MVC pattern
 - Hexagonal architecture
 - Domain-driven design
 
 **Impact:**
+
 - Clear code organization
 - Easy to locate code
 - Testable components
@@ -125,22 +140,26 @@ def get_engine() -> AsyncEngine:
 **Date:** 2024-01-15
 
 **Rationale:**
+
 - Industry standard
 - Reliable
 - Feature-rich
 - Good documentation
 
 **Configuration:**
+
 - Redis as broker
 - JSON serialization
 - Task callbacks for logging
 
 **Alternatives Considered:**
+
 - FastAPI BackgroundTasks - Too simple for complex needs
 - RQ - Less features
 - Dramatiq - Less popular
 
 **Impact:**
+
 - Async task processing
 - Periodic tasks support
 - Task monitoring
@@ -154,22 +173,26 @@ def get_engine() -> AsyncEngine:
 **Date:** 2024-01-15
 
 **Rationale:**
+
 - Modern Python CLI framework
 - Type hints support
 - Auto-generated help
 - Easy to use
 
 **Features:**
+
 - Database management
 - User management
 - Server control
 - Code quality tools
 
 **Alternatives Considered:**
+
 - Click - More verbose
 - argparse - Too low-level
 
 **Impact:**
+
 - Easy CLI development
 - Type-safe commands
 - Good developer experience
@@ -183,22 +206,26 @@ def get_engine() -> AsyncEngine:
 **Date:** 2024-01-15
 
 **Rationale:**
+
 - Type validation
 - Environment variable support
 - Default values
 - Documentation
 
 **Features:**
+
 - Environment variable loading
 - Type conversion
 - Validation
 - Caching
 
 **Alternatives Considered:**
+
 - python-dotenv - Less features
 - ConfigParser - Too basic
 
 **Impact:**
+
 - Type-safe configuration
 - Easy environment management
 - Validation built-in
@@ -212,22 +239,26 @@ def get_engine() -> AsyncEngine:
 **Date:** 2024-01-15
 
 **Rationale:**
+
 - Industry standard
 - Great features
 - Good async support
 - Coverage enforcement
 
 **Configuration:**
+
 - Minimum 70% coverage
 - Unit and integration tests
 - Async test support
 - Fixtures for common setup
 
 **Alternatives Considered:**
+
 - unittest - Less features
 - nose2 - Less popular
 
 **Impact:**
+
 - Quality assurance
 - Confidence in changes
 - Documentation through tests
@@ -241,22 +272,26 @@ def get_engine() -> AsyncEngine:
 **Date:** 2024-01-15
 
 **Rationale:**
+
 - Each tool has specific purpose
 - Comprehensive coverage
 - Industry standard tools
 - Pre-commit integration
 
 **Tools:**
+
 - Black: Code formatting
 - Ruff: Fast linting
 - MyPy: Type checking
 - Bandit: Security scanning
 
 **Alternatives Considered:**
+
 - Single tool - Less comprehensive
 - Flake8 only - Less features
 
 **Impact:**
+
 - Consistent code style
 - Type safety
 - Security awareness
@@ -270,22 +305,26 @@ def get_engine() -> AsyncEngine:
 **Date:** 2024-01-15
 
 **Rationale:**
+
 - This is a template project
 - Must work for various use cases
 - Should be customizable
 - Should maintain consistency
 
 **Approach:**
+
 - Generic patterns
 - Configurable components
 - Clear documentation
 - Example implementations
 
 **Alternatives Considered:**
+
 - Specific implementations - Less flexible
 - No patterns - Less consistent
 
 **Impact:**
+
 - Easy to customize
 - Maintainable
 - Consistent structure
@@ -338,4 +377,3 @@ None currently.
 ## Revisited Decisions
 
 None currently.
-

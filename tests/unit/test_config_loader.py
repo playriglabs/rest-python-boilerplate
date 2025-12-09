@@ -1,7 +1,6 @@
 """Test configuration loader utilities."""
 
 import json
-from pathlib import Path
 from unittest.mock import mock_open, patch
 
 import pytest
@@ -17,8 +16,7 @@ from app.utils.config_loader import (
 def test_load_json_config_success():
     """Test loading JSON config successfully."""
     test_data = {"key": "value", "nested": {"inner": "data"}}
-    config_path = Path("app/config/test.json")
-    
+
     with patch("builtins.open", mock_open(read_data=json.dumps(test_data))):
         with patch("pathlib.Path.exists", return_value=True):
             result = load_json_config("test.json")
@@ -62,4 +60,3 @@ def test_get_buffers_config():
     with patch("app.utils.config_loader.load_json_config", return_value=test_data):
         result = get_buffers_config()
         assert result == test_data
-

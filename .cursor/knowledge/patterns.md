@@ -1,6 +1,6 @@
 # Code Patterns Knowledge Base
 
-**Last Updated:** 2024-01-15  
+**Last Updated:** 2024-01-15
 **Project:** Python Backend API Template
 
 ## Common Patterns
@@ -10,6 +10,7 @@
 **Location:** `app/api/v1/routes/`
 
 **Pattern:**
+
 ```python
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -30,6 +31,7 @@ async def create_example(
 ```
 
 **Key Points:**
+
 - Use dependency injection for database session
 - Return Pydantic schemas
 - Use appropriate HTTP status codes
@@ -40,6 +42,7 @@ async def create_example(
 **Location:** `app/services/`
 
 **Pattern:**
+
 ```python
 from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -57,6 +60,7 @@ class ExampleService:
 ```
 
 **Key Points:**
+
 - Static methods for stateless operations
 - Business logic here, not in API layer
 - Use repositories for data access
@@ -67,6 +71,7 @@ class ExampleService:
 **Location:** `app/repositories/`
 
 **Pattern:**
+
 ```python
 from typing import Optional
 from sqlalchemy import select
@@ -78,7 +83,7 @@ from app.repositories.base import BaseRepository
 class ExampleRepository(BaseRepository[Example]):
     def __init__(self):
         super().__init__(Example)
-    
+
     async def get_by_name(self, db: AsyncSession, name: str) -> Optional[Example]:
         """Get example by name."""
         result = await db.execute(select(Example).where(Example.name == name))
@@ -86,6 +91,7 @@ class ExampleRepository(BaseRepository[Example]):
 ```
 
 **Key Points:**
+
 - Extend BaseRepository for common CRUD
 - Add custom query methods
 - Use SQLAlchemy 2.0 style
@@ -96,6 +102,7 @@ class ExampleRepository(BaseRepository[Example]):
 **Location:** `app/models/`
 
 **Pattern:**
+
 ```python
 from datetime import datetime
 from sqlalchemy import String, DateTime
@@ -105,20 +112,21 @@ from app.core.database import Base
 
 class Example(Base):
     """Example model."""
-    
+
     __tablename__ = "examples"
-    
+
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
     name: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
-    
+
     def __repr__(self) -> str:
         return f"<Example(id={self.id}, name={self.name})>"
 ```
 
 **Key Points:**
+
 - Use SQLAlchemy 2.0 Mapped[] syntax
-- Always include __repr__
+- Always include **repr**
 - Use appropriate column types
 - Add indexes for frequently queried fields
 
@@ -127,6 +135,7 @@ class Example(Base):
 **Location:** `app/schemas/`
 
 **Pattern:**
+
 ```python
 from datetime import datetime
 from pydantic import BaseModel, Field
@@ -147,12 +156,13 @@ class ExampleResponse(ExampleBase):
     """Example response schema."""
     id: int
     created_at: datetime
-    
+
     class Config:
         from_attributes = True
 ```
 
 **Key Points:**
+
 - Base schema for common fields
 - Create schema for POST requests
 - Update schema for PUT/PATCH (all fields optional)
@@ -164,6 +174,7 @@ class ExampleResponse(ExampleBase):
 **Location:** `app/tasks/`
 
 **Pattern:**
+
 ```python
 from celery import Task
 from loguru import logger
@@ -172,10 +183,10 @@ from app.tasks.celery_app import celery_app
 
 class CallbackTask(Task):
     """Base task with callbacks."""
-    
+
     def on_success(self, retval, task_id, args, kwargs):
         logger.info(f"Task {task_id} succeeded")
-    
+
     def on_failure(self, exc, task_id, args, kwargs, einfo):
         logger.error(f"Task {task_id} failed: {exc}")
 
@@ -190,6 +201,7 @@ def example_task(self, data: dict):
 ```
 
 **Key Points:**
+
 - Use CallbackTask for logging
 - Implement retry logic
 - Use exponential backoff
@@ -200,6 +212,7 @@ def example_task(self, data: dict):
 **Location:** `app/api/v1/webhooks/`
 
 **Pattern:**
+
 ```python
 from fastapi import APIRouter, Header, HTTPException, Request, status
 from loguru import logger
@@ -213,23 +226,24 @@ async def handle_webhook(
 ):
     """Handle webhook."""
     body = await request.body()
-    
+
     # Verify signature
     if not verify_signature(body, x_signature):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid signature")
-    
+
     # Process webhook
     payload = await request.json()
     logger.info(f"Webhook received: {payload}")
-    
+
     # Queue background task if needed
     # from app.tasks.example_tasks import process_webhook
     # process_webhook.delay(payload)
-    
+
     return {"status": "received"}
 ```
 
 **Key Points:**
+
 - Always verify signatures
 - Log all webhooks
 - Use background tasks for processing
@@ -240,6 +254,7 @@ async def handle_webhook(
 **Location:** `app/utils/config_loader.py`
 
 **Pattern:**
+
 ```python
 from pathlib import Path
 import json
@@ -248,15 +263,16 @@ from typing import Dict, Any
 def load_json_config(filename: str) -> Dict[str, Any]:
     """Load JSON configuration file."""
     config_path = Path(__file__).parent.parent / "config" / filename
-    
+
     if not config_path.exists():
         raise FileNotFoundError(f"Config file not found: {filename}")
-    
+
     with open(config_path, "r", encoding="utf-8") as f:
         return json.load(f)
 ```
 
 **Key Points:**
+
 - Use pathlib for paths
 - Handle missing files
 - Return typed dictionaries
@@ -267,6 +283,7 @@ def load_json_config(filename: str) -> Dict[str, Any]:
 **Location:** `app/api/dependencies.py`
 
 **Pattern:**
+
 ```python
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer
@@ -284,14 +301,15 @@ async def get_current_user(
     """Get current authenticated user."""
     token = credentials.credentials
     payload = decode_token(token)
-    
+
     if not payload:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid token")
-    
+
     return {"id": payload.get("sub")}
 ```
 
 **Key Points:**
+
 - Use FastAPI Depends
 - Chain dependencies
 - Return typed values
@@ -302,6 +320,7 @@ async def get_current_user(
 **Location:** `app/middleware/error_handler.py`
 
 **Pattern:**
+
 ```python
 from fastapi import Request
 from fastapi.responses import JSONResponse
@@ -320,6 +339,7 @@ async def error_handler_middleware(request: Request, call_next):
 ```
 
 **Key Points:**
+
 - Catch all exceptions
 - Log with context
 - Return consistent format
@@ -330,19 +350,21 @@ async def error_handler_middleware(request: Request, call_next):
 ## Pattern Evolution
 
 ### When to Create New Patterns
+
 - New requirement doesn't fit existing patterns
 - Multiple similar implementations emerge
 - Team consensus on new approach
 
 ### When to Update Patterns
+
 - Pattern becomes outdated
 - Better approach discovered
 - Requirements change
 - Performance improvements found
 
 ### Pattern Documentation
+
 - Always document in this file
 - Include examples
 - Explain rationale
 - Reference related patterns
-

@@ -19,7 +19,7 @@ def test_create_refresh_token_with_expires_delta():
     expires_delta = timedelta(days=7)
     token = create_refresh_token(data, expires_delta=expires_delta)
     assert token is not None
-    
+
     payload = decode_token(token)
     assert payload is not None
     assert payload["sub"] == "123"
@@ -40,4 +40,3 @@ def test_decode_invalid_token():
     """Test decoding invalid token."""
     payload = decode_token("invalid_token")
     assert payload is None
-

@@ -1,12 +1,14 @@
 # Architecture Knowledge Base
 
-**Last Updated:** 2024-01-15  
+**Last Updated:** 2024-01-15
 **Project:** Python Backend API Template
 
 ## System Architecture
 
 ### Overview
+
 This is a FastAPI-based REST API template with:
+
 - Layered architecture (API → Service → Repository → Model)
 - Async/await throughout
 - PostgreSQL database
@@ -15,7 +17,8 @@ This is a FastAPI-based REST API template with:
 - JWT authentication
 
 ### Directory Structure
-```
+
+```text
 app/
 ├── api/              # API layer - HTTP endpoints
 │   └── v1/          # API versioning
@@ -37,6 +40,7 @@ app/
 ### Layer Responsibilities
 
 #### API Layer (`app/api/`)
+
 - **Purpose:** HTTP request/response handling
 - **Responsibilities:**
   - Route definitions
@@ -46,6 +50,7 @@ app/
 - **Dependencies:** Services, Schemas
 
 #### Service Layer (`app/services/`)
+
 - **Purpose:** Business logic
 - **Responsibilities:**
   - Business rules
@@ -54,6 +59,7 @@ app/
 - **Dependencies:** Repositories, Models
 
 #### Repository Layer (`app/repositories/`)
+
 - **Purpose:** Data access abstraction
 - **Responsibilities:**
   - Database queries
@@ -62,6 +68,7 @@ app/
 - **Dependencies:** Models, Database
 
 #### Model Layer (`app/models/`)
+
 - **Purpose:** Data representation
 - **Responsibilities:**
   - Database schema
@@ -72,17 +79,20 @@ app/
 ### Core Components
 
 #### Database (`app/core/database.py`)
+
 - **Pattern:** Lazy initialization
 - **Connection:** Async SQLAlchemy
 - **Session Management:** Dependency injection
 - **Note:** Engine created on first use, not import
 
 #### Cache (`app/core/cache.py`)
+
 - **Pattern:** Singleton manager
 - **Backend:** Redis
 - **Usage:** Session storage, API caching
 
 #### Security (`app/core/security.py`)
+
 - **Authentication:** JWT tokens
 - **Password:** Bcrypt hashing
 - **Tokens:** Access + Refresh tokens
@@ -90,6 +100,7 @@ app/
 ### Background Tasks
 
 #### Celery (`app/tasks/`)
+
 - **Broker:** Redis
 - **Pattern:** Task classes with callbacks
 - **Usage:** Async processing, periodic tasks
@@ -97,42 +108,48 @@ app/
 ### Configuration
 
 #### Settings (`app/config/settings.py`)
+
 - **Source:** Environment variables
 - **Validation:** Pydantic Settings
 - **Caching:** LRU cache for performance
 
 #### JSON Configs (`app/config/*.json`)
+
 - **Purpose:** Complex configuration data
 - **Examples:** Chains, contracts, buffers
 - **Loading:** Utility functions in `app/utils/config_loader.py`
 
 ### Data Flow
 
-```
+```text
 Request → API Layer → Service Layer → Repository Layer → Database
                 ↓
             Response
 ```
 
 ### Async Pattern
+
 - All I/O operations are async
 - Database operations use AsyncSession
 - External API calls are async
 - Background tasks use Celery
 
 ### Error Handling
+
 - Global error handler middleware
 - HTTPException for API errors
 - Structured logging
 - Error context preservation
 
 ### Security
+
 - JWT authentication
 - Password hashing (bcrypt)
 - CORS configuration
 - Environment variable secrets
 
 ### Testing
+
 - Unit tests: `tests/unit/`
 - Integration tests: `tests/integration/`
 - Coverage: Minimum 70%
@@ -143,6 +160,7 @@ Request → API Layer → Service Layer → Repository Layer → Database
 ## Evolution Notes
 
 ### 2024-01-15: Initial Template
+
 - Created layered architecture
 - Implemented async patterns
 - Added Celery for background tasks
@@ -150,9 +168,9 @@ Request → API Layer → Service Layer → Repository Layer → Database
 - Added webhook structure
 
 ### Future Considerations
+
 - Add GraphQL support (optional)
 - Add WebSocket support (optional)
 - Add rate limiting
 - Add API versioning strategy
 - Add monitoring/observability
-

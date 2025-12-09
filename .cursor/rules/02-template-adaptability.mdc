@@ -249,7 +249,7 @@ DATABASE_URL = "postgresql+asyncpg://user:pass@localhost/db"
 ```python
 class BaseService(Generic[T]):
     """Generic service pattern."""
-    
+
     @staticmethod
     async def create(db: AsyncSession, data: CreateSchema) -> T:
         """Create new entity."""
@@ -262,7 +262,7 @@ class BaseService(Generic[T]):
 ```python
 class Settings(BaseSettings):
     """Configurable settings."""
-    
+
     FEATURE_X_ENABLED: bool = Field(default=False)
     FEATURE_X_CONFIG: dict = Field(default_factory=dict)
 ```

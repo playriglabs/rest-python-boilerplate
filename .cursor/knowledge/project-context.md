@@ -1,12 +1,14 @@
 # Project Context Knowledge Base
 
-**Last Updated:** 2024-01-15  
+**Last Updated:** 2024-01-15
 **Project:** Python Backend API Template
 
 ## Project Overview
 
 ### Purpose
+
 This is a **boilerplate/template project** for creating FastAPI-based REST APIs. It provides:
+
 - Complete project structure
 - Best practices implementation
 - Common patterns and conventions
@@ -15,12 +17,14 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 - Testing setup
 
 ### Target Users
+
 - Developers starting new FastAPI projects
 - Teams needing a standardized structure
 - Projects requiring async operations
 - Applications needing background tasks
 
 ### Key Characteristics
+
 - **Template/Boilerplate** - Designed to be cloned and customized
 - **Generic** - Not tied to specific business logic
 - **Adaptable** - Flexible for various use cases
@@ -32,6 +36,7 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 ## Technology Stack
 
 ### Core
+
 - **Python:** 3.10, 3.11, 3.12
 - **FastAPI:** 0.109.0
 - **SQLAlchemy:** 2.0.25 (async)
@@ -39,14 +44,17 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 - **Uvicorn:** 0.27.0
 
 ### Database
+
 - **PostgreSQL:** 15+ (primary)
 - **Redis:** 7+ (cache, Celery broker)
 
 ### Background Tasks
+
 - **Celery:** 5.3.6
 - **Redis:** Broker and backend
 
 ### Development
+
 - **Pytest:** Testing
 - **Black:** Code formatting
 - **Ruff:** Linting
@@ -54,6 +62,7 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 - **Pre-commit:** Git hooks
 
 ### Infrastructure
+
 - **Docker:** Containerization
 - **GitLab CI/CD:** Pipeline
 - **Alembic:** Migrations
@@ -89,6 +98,7 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 ## Development Workflow
 
 ### Getting Started
+
 1. Clone template
 2. Install dependencies
 3. Configure environment
@@ -96,6 +106,7 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 5. Start development
 
 ### Daily Workflow
+
 1. Create feature branch
 2. Make changes
 3. Run tests
@@ -104,6 +115,7 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 6. Push and create MR
 
 ### Code Quality
+
 - Pre-commit hooks enforce quality
 - CI pipeline validates
 - Coverage minimum: 70%
@@ -140,6 +152,7 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 ## Template-Specific Considerations
 
 ### What to Keep
+
 - Project structure
 - Patterns and conventions
 - CI/CD pipeline
@@ -147,6 +160,7 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 - Code quality tools
 
 ### What to Customize
+
 - Business logic
 - Models and schemas
 - API endpoints
@@ -154,6 +168,7 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 - Configuration values
 
 ### What to Add
+
 - Domain-specific code
 - Business rules
 - External integrations
@@ -165,24 +180,28 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 ## Best Practices
 
 ### Code Organization
+
 - Follow existing patterns
 - Maintain layer separation
 - Use type hints
 - Write tests
 
 ### Documentation
+
 - Update knowledge base
 - Document decisions
 - Add examples
 - Keep README current
 
 ### Testing
+
 - Write tests for new code
 - Maintain coverage
 - Test edge cases
 - Integration tests for APIs
 
 ### Security
+
 - Never commit secrets
 - Use environment variables
 - Validate inputs
@@ -220,6 +239,7 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 ## Maintenance
 
 ### Regular Tasks
+
 - Update dependencies
 - Review security
 - Update documentation
@@ -227,12 +247,14 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 - Review patterns
 
 ### Knowledge Base Updates
+
 - Document new patterns
 - Record decisions
 - Update issues
 - Keep context current
 
 ### Template Evolution
+
 - Add new features
 - Improve patterns
 - Update best practices
@@ -243,16 +265,19 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 ## Resources
 
 ### Documentation
+
 - `README.md` - Project overview
 - `docs/` - Detailed documentation
 - `.cursor/knowledge/` - Knowledge base
 
 ### Configuration
+
 - `.env.example` - Environment template
 - `pyproject.toml` - Tool configuration
 - `.gitlab-ci.yml` - CI/CD pipeline
 
 ### Code Examples
+
 - `.gitlab/snippets/` - Code snippets
 - `app/` - Implementation examples
 - `tests/` - Test examples
@@ -262,6 +287,7 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 ## Project Evolution
 
 ### Version History
+
 - **0.1.0** (2024-01-15): Initial template
   - Basic structure
   - FastAPI setup
@@ -270,6 +296,7 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
   - CI/CD pipeline
 
 ### Future Considerations
+
 - GraphQL support
 - WebSocket support
 - Rate limiting
@@ -309,8 +336,8 @@ This is a **boilerplate/template project** for creating FastAPI-based REST APIs.
 ## Contact & Support
 
 For template-related questions:
+
 - Check documentation
 - Review knowledge base
 - Check issues and solutions
 - Review patterns and decisions
-

@@ -4,7 +4,7 @@ This directory contains rules and knowledge base for Trae AI agents working on t
 
 ## Structure
 
-```
+```text
 .trae/
 ├── README.md              # This file
 ├── rules/                 # Trae AI rules
@@ -22,6 +22,7 @@ This directory contains rules and knowledge base for Trae AI agents working on t
 ### project_rules.md
 
 The main rules file defines:
+
 - Code quality requirements
 - Development processes
 - Performance standards
@@ -35,6 +36,7 @@ The main rules file defines:
 ### project_knowledge.md
 
 Main knowledge base with quick reference:
+
 - Overview and technology stack
 - Architecture map
 - API endpoints
@@ -47,6 +49,7 @@ Main knowledge base with quick reference:
 ### architecture.md
 
 Detailed system architecture:
+
 - Directory structure
 - Layer responsibilities
 - Core components
@@ -56,6 +59,7 @@ Detailed system architecture:
 ### patterns.md
 
 Code patterns and conventions:
+
 - API route pattern
 - Service layer pattern
 - Repository pattern
@@ -68,6 +72,7 @@ Code patterns and conventions:
 ### decisions.md
 
 Architecture decisions:
+
 - Why decisions were made
 - Alternatives considered
 - Impact analysis
@@ -76,6 +81,7 @@ Architecture decisions:
 ### issues.md
 
 Known issues and solutions:
+
 - Known problems
 - Common issues
 - Troubleshooting guides
@@ -86,6 +92,7 @@ Known issues and solutions:
 ### For Trae AI Agents
 
 **Before ANY action:**
+
 1. Read `project_rules.md` - Understand rules and requirements
 2. Read `project_knowledge.md` - Get quick overview
 3. Read relevant knowledge files - Get detailed context
@@ -93,12 +100,14 @@ Known issues and solutions:
 5. Then proceed with work
 
 **During work:**
+
 - Follow rules
 - Reference knowledge base
 - Maintain consistency
 - Update knowledge base
 
 **After work:**
+
 - Update knowledge base
 - Document new patterns
 - Record decisions
@@ -107,11 +116,13 @@ Known issues and solutions:
 ### For Developers
 
 **Understanding rules:**
+
 - Read `rules/project_rules.md` for guidelines
 - Understand enforcement
 - Follow patterns
 
 **Using knowledge base:**
+
 - Reference for patterns
 - Check for decisions
 - Review issues
@@ -122,6 +133,7 @@ Known issues and solutions:
 ### Trae AI Requirements
 
 **MUST:**
+
 - ✅ Explore before acting
 - ✅ Read knowledge base
 - ✅ Update knowledge base
@@ -129,6 +141,7 @@ Known issues and solutions:
 - ✅ Maintain consistency
 
 **MUST NOT:**
+
 - ❌ Skip exploration
 - ❌ Ignore knowledge base
 - ❌ Break patterns
@@ -138,6 +151,7 @@ Known issues and solutions:
 ### Violation Handling
 
 If rules are violated:
+
 1. Stop current work
 2. Perform proper exploration
 3. Read knowledge base
@@ -148,12 +162,14 @@ If rules are violated:
 ### Updating Rules
 
 **When to update:**
+
 - New requirements emerge
 - Patterns change
 - Best practices evolve
 - Team decisions
 
 **How to update:**
+
 1. Edit rule file
 2. Update knowledge base if needed
 3. Test with AI agent
@@ -162,6 +178,7 @@ If rules are violated:
 ### Updating Knowledge Base
 
 **When to update:**
+
 - Architecture changes
 - New patterns created
 - Decisions made
@@ -169,6 +186,7 @@ If rules are violated:
 - Context changes
 
 **How to update:**
+
 1. Identify relevant file
 2. Add information
 3. Follow structure
@@ -178,6 +196,7 @@ If rules are violated:
 ## Template Considerations
 
 Since this is a template project:
+
 - Rules should be adaptable
 - Knowledge should guide customization
 - Patterns should be generic
@@ -186,6 +205,7 @@ Since this is a template project:
 ## Relationship with .cursor
 
 This `.trae` directory works alongside `.cursor`:
+
 - `.cursor` - Cursor IDE specific rules
 - `.trae` - Trae AI specific rules
 - Both share similar knowledge base structure
@@ -194,4 +214,3 @@ This `.trae` directory works alongside `.cursor`:
 ---
 
 **Remember:** Rules guide, knowledge informs, patterns maintain consistency!
-

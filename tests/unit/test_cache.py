@@ -118,4 +118,3 @@ async def test_cache_exists_false(cache_manager):
     cache_manager.redis = mock_redis
     result = await cache_manager.exists("test_key")
     assert result is False
-

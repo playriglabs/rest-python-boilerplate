@@ -1,6 +1,6 @@
 # Issues & Solutions Knowledge Base
 
-**Last Updated:** 2024-01-15  
+**Last Updated:** 2024-01-15
 **Project:** Python Backend API Template
 
 ## Known Issues
@@ -8,7 +8,8 @@
 ### 1. Bcrypt Version Warning
 
 **Issue:**
-```
+
+```text
 (trapped) error reading bcrypt version
 AttributeError: module 'bcrypt' has no attribute '__about__'
 ```
@@ -20,6 +21,7 @@ AttributeError: module 'bcrypt' has no attribute '__about__'
 **Root Cause:** Version mismatch between passlib and bcrypt
 
 **Solution:**
+
 - Functionality not affected
 - Wait for passlib update
 - Or pin bcrypt version if needed
@@ -43,6 +45,7 @@ AttributeError: module 'bcrypt' has no attribute '__about__'
 **Solution:** Implemented lazy initialization pattern
 
 **Implementation:**
+
 ```python
 engine: AsyncEngine | None = None
 
@@ -66,6 +69,7 @@ def get_engine() -> AsyncEngine:
 **Impact:** MEDIUM - CI failures
 
 **Prevention:**
+
 - Keep requirements.txt updated
 - Test CI locally when possible
 - Document all dependencies
@@ -81,10 +85,12 @@ def get_engine() -> AsyncEngine:
 ### Problem: Import Errors After Restructuring
 
 **Symptoms:**
+
 - `ModuleNotFoundError: No module named 'src'`
 - Import errors after renaming directories
 
 **Solution:**
+
 1. Check all imports use `app.` prefix
 2. Update `.gitlab-ci.yml` references
 3. Update `pyproject.toml` coverage paths
@@ -92,6 +98,7 @@ def get_engine() -> AsyncEngine:
 5. Search for old imports: `grep -r "from src" .`
 
 **Prevention:**
+
 - Use absolute imports always
 - Search before restructuring
 - Update all references
@@ -101,10 +108,12 @@ def get_engine() -> AsyncEngine:
 ### Problem: Database Connection Errors
 
 **Symptoms:**
+
 - `OperationalError: could not connect to server`
 - Connection timeout errors
 
 **Solution:**
+
 1. Check DATABASE_URL in .env
 2. Verify database is running
 3. Check network connectivity
@@ -112,6 +121,7 @@ def get_engine() -> AsyncEngine:
 5. Test connection manually
 
 **Prevention:**
+
 - Use connection pooling
 - Implement retry logic
 - Health checks
@@ -122,10 +132,12 @@ def get_engine() -> AsyncEngine:
 ### Problem: Celery Tasks Not Running
 
 **Symptoms:**
+
 - Tasks queued but not executed
 - Worker not processing tasks
 
 **Solution:**
+
 1. Check Redis connection
 2. Verify worker is running
 3. Check task registration
@@ -133,6 +145,7 @@ def get_engine() -> AsyncEngine:
 5. Verify broker URL
 
 **Prevention:**
+
 - Health checks
 - Monitoring
 - Clear error messages
@@ -143,16 +156,19 @@ def get_engine() -> AsyncEngine:
 ### Problem: Pre-commit Hooks Failing
 
 **Symptoms:**
+
 - Pre-commit fails on commit
 - Formatting/linting errors
 
 **Solution:**
+
 1. Run `pre-commit run --all-files`
 2. Fix reported issues
 3. Auto-fix: `black .` and `isort .`
 4. Review and commit fixes
 
 **Prevention:**
+
 - Run pre-commit before committing
 - Fix issues as you code
 - Use IDE formatters
@@ -162,16 +178,19 @@ def get_engine() -> AsyncEngine:
 ### Problem: Coverage Below Threshold
 
 **Symptoms:**
+
 - CI fails with coverage error
 - Coverage below 70%
 
 **Solution:**
+
 1. Run coverage locally: `pytest --cov=app`
 2. Identify uncovered code
 3. Add tests for uncovered areas
 4. Review coverage report
 
 **Prevention:**
+
 - Write tests as you code
 - Aim for 80%+ coverage
 - Review coverage regularly
@@ -183,16 +202,19 @@ def get_engine() -> AsyncEngine:
 ### Application Won't Start
 
 1. **Check imports:**
+
    ```bash
    python -c "from app.main import app"
    ```
 
 2. **Check dependencies:**
+
    ```bash
    pip install -r requirements.txt
    ```
 
 3. **Check environment:**
+
    ```bash
    cat .env
    ```
@@ -204,11 +226,13 @@ def get_engine() -> AsyncEngine:
 ### Tests Failing
 
 1. **Run specific test:**
+
    ```bash
    pytest tests/unit/test_specific.py -v
    ```
 
 2. **Check fixtures:**
+
    ```bash
    pytest --fixtures
    ```
@@ -220,6 +244,7 @@ def get_engine() -> AsyncEngine:
 ### CI Pipeline Failing
 
 1. **Run locally:**
+
    ```bash
    # Simulate CI
    docker-compose up -d
@@ -278,4 +303,3 @@ When documenting new issues:
 3. **Testing** builds confidence
 4. **Documentation** saves time
 5. **Patterns** maintain consistency
-

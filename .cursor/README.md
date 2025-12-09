@@ -4,7 +4,7 @@ This directory contains rules and knowledge base for AI agents working on this p
 
 ## Structure
 
-```
+```text
 .cursor/
 ├── README.md              # This file
 ├── rules/                 # AI agent rules
@@ -35,6 +35,7 @@ Rules are applied in priority order (lower number = higher priority):
 ### Rule Files
 
 **00-main.mdc:**
+
 - Core AI agent principles
 - Exploration requirements
 - Knowledge base management
@@ -42,12 +43,14 @@ Rules are applied in priority order (lower number = higher priority):
 - Template adaptability
 
 **01-exploration.mdc:**
+
 - Mandatory exploration before actions
 - Knowledge base reading requirements
 - Knowledge base update requirements
 - Exploration tools and techniques
 
 **02-template-adaptability.mdc:**
+
 - Template/boilerplate considerations
 - Generic code requirements
 - Configuration over code
@@ -55,6 +58,7 @@ Rules are applied in priority order (lower number = higher priority):
 - Self-growth mechanisms
 
 **gitlab.mdc:**
+
 - GitLab workflow standards
 - CI/CD pipeline rules
 - Branch strategy
@@ -63,6 +67,7 @@ Rules are applied in priority order (lower number = higher priority):
 ## Knowledge Base
 
 The knowledge base (`.cursor/knowledge/`) is a living documentation that:
+
 - Stores project knowledge
 - Documents patterns and decisions
 - Records issues and solutions
@@ -76,6 +81,7 @@ See `.cursor/knowledge/README.md` for details.
 ### For AI Agents
 
 **Before any action:**
+
 1. Read `00-main.mdc` for core principles
 2. Read `01-exploration.mdc` for exploration requirements
 3. Explore codebase
@@ -83,6 +89,7 @@ See `.cursor/knowledge/README.md` for details.
 5. Then proceed with work
 
 **During work:**
+
 - Follow rules
 - Reference knowledge base
 - Maintain consistency
@@ -91,11 +98,13 @@ See `.cursor/knowledge/README.md` for details.
 ### For Developers
 
 **Understanding rules:**
+
 - Read rule files for guidelines
 - Understand enforcement
 - Follow patterns
 
 **Using knowledge base:**
+
 - Reference for patterns
 - Check for decisions
 - Review issues
@@ -106,6 +115,7 @@ See `.cursor/knowledge/README.md` for details.
 ### AI Agent Requirements
 
 **MUST:**
+
 - ✅ Explore before acting
 - ✅ Read knowledge base
 - ✅ Update knowledge base
@@ -113,6 +123,7 @@ See `.cursor/knowledge/README.md` for details.
 - ✅ Maintain consistency
 
 **MUST NOT:**
+
 - ❌ Skip exploration
 - ❌ Ignore knowledge base
 - ❌ Break patterns
@@ -122,6 +133,7 @@ See `.cursor/knowledge/README.md` for details.
 ### Violation Handling
 
 If rules are violated:
+
 1. Stop current work
 2. Perform proper exploration
 3. Read knowledge base
@@ -132,12 +144,14 @@ If rules are violated:
 ### Updating Rules
 
 **When to update:**
+
 - New requirements emerge
 - Patterns change
 - Best practices evolve
 - Team decisions
 
 **How to update:**
+
 1. Edit rule file
 2. Update knowledge base if needed
 3. Test with AI agent
@@ -146,6 +160,7 @@ If rules are violated:
 ### Updating Knowledge Base
 
 **When to update:**
+
 - Architecture changes
 - New patterns created
 - Decisions made
@@ -153,6 +168,7 @@ If rules are violated:
 - Context changes
 
 **How to update:**
+
 1. Identify relevant file
 2. Add information
 3. Follow structure
@@ -162,6 +178,7 @@ If rules are violated:
 ## Template Considerations
 
 Since this is a template project:
+
 - Rules should be adaptable
 - Knowledge should guide customization
 - Patterns should be generic
@@ -170,4 +187,3 @@ Since this is a template project:
 ---
 
 **Remember:** Rules guide, knowledge informs, patterns maintain consistency!
-

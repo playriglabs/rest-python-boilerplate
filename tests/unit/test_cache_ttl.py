@@ -1,7 +1,8 @@
 """Test cache TTL functionality."""
 
-import pytest
 from unittest.mock import AsyncMock
+
+import pytest
 
 from app.core.cache import CacheManager
 
@@ -13,7 +14,7 @@ async def test_cache_set_with_expire():
     mock_redis = AsyncMock()
     mock_redis.set.return_value = True
     cache_manager.redis = mock_redis
-    
+
     result = await cache_manager.set("test_key", {"test": "value"}, expire=300)
     assert result is True
     # Verify set was called with ex parameter
@@ -29,9 +30,8 @@ async def test_cache_set_without_expire():
     mock_redis = AsyncMock()
     mock_redis.set.return_value = True
     cache_manager.redis = mock_redis
-    
+
     result = await cache_manager.set("test_key", {"test": "value"})
     assert result is True
     call_args = mock_redis.set.call_args
     assert call_args[1]["ex"] is None
-
