@@ -82,10 +82,10 @@ lint:format:
     - docker
   before_script:
     - python -m pip install --upgrade pip
-    - pip install black isort
+    - pip install -r requirements-dev.txt
   script:
     - echo "Running code formatting check..."
-    - black --check --diff --line-length=100 app/ tests/
+    - black --check --diff app/ tests/
     - echo "Running import sorting check..."
     - isort --check-only --diff app/ tests/
   rules:
@@ -101,12 +101,12 @@ lint:code:
     - docker
   before_script:
     - python -m pip install --upgrade pip
-    - pip install ruff flake8 flake8-docstrings flake8-bugbear
+    - pip install -r requirements-dev.txt
   script:
     - echo "Running Ruff linter..."
     - ruff check app/ tests/
     - echo "Running Flake8..."
-    - flake8 app/ tests/ --max-line-length=100 --extend-ignore=E203,W503
+    - flake8 app/ tests/ --max-line-length=100 --extend-ignore=E203,W503,E501
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == "main"
@@ -120,10 +120,10 @@ lint:types:
     - docker
   before_script:
     - python -m pip install --upgrade pip
-    - pip install mypy types-redis
+    - pip install -r requirements-dev.txt
   script:
     - echo "Running type checking..."
-    - mypy app/ --ignore-missing-imports --no-strict-optional --no-warn-return-any --allow-untyped-defs --exclude '(alembic/|migrations/|tests/|build/|dist/|\.venv/|venv/)'
+    - mypy app/ --ignore-missing-imports --exclude '(alembic/|migrations/|tests/|build/|dist/|\.venv/|venv/)'
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == "main"
@@ -137,10 +137,10 @@ lint:security:
     - docker
   before_script:
     - python -m pip install --upgrade pip
-    - pip install bandit safety
+    - pip install -r requirements-dev.txt
   script:
     - echo "Running security checks..."
-    - bandit -r app/ -f json -o bandit-report.json || true
+    - bandit -r app/ -f json -o bandit-report.json --exclude tests/ || true
     - safety check --json || true
   artifacts:
     reports:

@@ -12,16 +12,21 @@ repos:
   - id: end-of-file-fixer
     exclude: ^\.gitlab/
   - id: check-yaml
-    args: [--unsafe]
+    args:
+    - --unsafe
   - id: check-json
   - id: check-added-large-files
-    args: [--maxkb=1000]
+    args:
+    - --maxkb=1000
   - id: check-merge-conflict
   - id: check-toml
   - id: detect-private-key
   - id: mixed-line-ending
   - id: pretty-format-json
-    args: [--autofix, --indent=2, --no-sort-keys]
+    args:
+    - --autofix
+    - --indent=2
+    - --no-sort-keys
     exclude: ^\.vscode/
 
   # Python code formatting
@@ -29,21 +34,35 @@ repos:
   rev: 24.1.1
   hooks:
   - id: black
-    args: [--line-length=100]
+    args:
+    - --line-length=100
 
   # Import sorting
 - repo: https://github.com/pycqa/isort
   rev: 7.0.0
   hooks:
   - id: isort
-    args: [--profile=black, --line-length=100]
+    args:
+    - --profile=black
+    - --line-length=100
 
   # Linting with Ruff
 - repo: https://github.com/astral-sh/ruff-pre-commit
   rev: v0.1.14
   hooks:
   - id: ruff
-    args: [--fix, --exit-non-zero-on-fix]
+    args:
+    - --fix
+    - --exit-non-zero-on-fix
+
+  # Additional linting with Flake8 (for compatibility with CI)
+- repo: https://github.com/pycqa/flake8
+  rev: 7.0.0
+  hooks:
+  - id: flake8
+    args:
+    - --max-line-length=100
+    - --extend-ignore=E203,W503,E501
 
   # Type checking with mypy
 - repo: https://github.com/pre-commit/mirrors-mypy
@@ -54,7 +73,10 @@ repos:
     - pydantic
     - sqlalchemy
     - types-redis
-    args: [--ignore-missing-imports, --install-types, --non-interactive]
+    args:
+    - --ignore-missing-imports
+    - --install-types
+    - --non-interactive
     exclude: ^tests/
 
   # Security checks
@@ -62,7 +84,9 @@ repos:
   rev: 1.7.6
   hooks:
   - id: bandit
-    args: [-f, screen]
+    args:
+    - -f
+    - screen
     files: ^app/.*\.py$
     exclude: ^tests/
 
@@ -71,9 +95,13 @@ repos:
   rev: 1.5.0
   hooks:
   - id: interrogate
-    args: [--verbose, --fail-under=50, app/]
+    args:
+    - --verbose
+    - --fail-under=50
+    - app/
     pass_filenames: false
-    additional_dependencies: [setuptools<81]
+    additional_dependencies:
+    - setuptools<81
 
   # Check for common security issues
 - repo: https://github.com/Lucas-C/pre-commit-hooks-safety
@@ -87,7 +115,8 @@ repos:
   rev: v0.38.0
   hooks:
   - id: markdownlint
-    args: [--fix]
+    args:
+    - --fix
     exclude: ^\.gitlab/
 
   # YAML formatting
@@ -95,7 +124,9 @@ repos:
   rev: v2.12.0
   hooks:
   - id: pretty-format-yaml
-    args: [--autofix, --indent=2]
+    args:
+    - --autofix
+    - --indent=2
     exclude: ^\.gitlab-ci\.yml$
 
 # Pytest coverage check (requires pytest-cov)
@@ -108,15 +139,16 @@ repos:
     language: system
     pass_filenames: false
     always_run: false
-    stages: [pre-commit]
-
+    stages:
+    - pre-commit
   - id: test-unit
     name: test-unit
     entry: python -m pytest tests/unit/ -v
     language: system
     pass_filenames: false
     always_run: false
-    stages: [pre-push]
+    stages:
+    - pre-push
 
 # Configuration
 ci:
@@ -126,5 +158,8 @@ ci:
   autoupdate_branch: ''
   autoupdate_commit_msg: '[pre-commit.ci] pre-commit autoupdate'
   autoupdate_schedule: weekly
-  skip: [pytest-coverage, test-unit, interrogate]
+  skip:
+  - pytest-coverage
+  - test-unit
+  - interrogate
   submodules: false
