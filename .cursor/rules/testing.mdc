@@ -1,0 +1,78 @@
+---
+description: Testing standards and best practices
+globs: ["tests/**/*.py"]
+alwaysApply: true
+---
+
+# Testing Rules
+
+## Test Structure
+- Use AAA pattern (Arrange, Act, Assert)
+- One assertion per test when possible
+- Keep tests simple and focused
+- Use descriptive test names
+- Group related tests in classes
+
+## Test Naming
+- Prefix with test_
+- Describe what is being tested
+- Use snake_case
+- Be descriptive and specific
+- Example: test_user_creation_with_valid_data
+
+## Fixtures
+- Use pytest fixtures for setup
+- Keep fixtures in conftest.py
+- Use appropriate fixture scopes
+- Clean up resources in fixtures
+- Share fixtures across tests
+
+## Mocking
+- Mock external dependencies
+- Use pytest-mock or unittest.mock
+- Mock at appropriate boundaries
+- Verify mock calls when needed
+- Don't over-mock
+
+## Async Tests
+- Mark async tests with @pytest.mark.asyncio
+- Use AsyncSession for database tests
+- Await async operations
+- Clean up async resources
+- Use async fixtures
+
+## Database Tests
+- Use in-memory database for speed
+- Create fresh database per test
+- Clean up after tests
+- Test migrations separately
+- Use transactions for isolation
+
+## API Tests
+- Use TestClient from FastAPI
+- Test all status codes
+- Test request/response schemas
+- Test authentication/authorization
+- Test error cases
+
+## Coverage
+- Aim for >80% coverage
+- Test edge cases
+- Test error paths
+- Test validation logic
+- Don't game the metrics
+
+## Test Data
+- Use factories or fixtures
+- Keep test data minimal
+- Make test data obvious
+- Don't share mutable data
+- Use realistic data
+
+## Assertions
+- Use specific assertions
+- Include helpful messages
+- Test expected behavior
+- Test both success and failure
+- Assert side effects
+

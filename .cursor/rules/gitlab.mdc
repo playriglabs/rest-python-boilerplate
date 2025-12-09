@@ -1,0 +1,89 @@
+---
+description: GitLab workflow and CI/CD standards
+globs: [".gitlab-ci.yml", ".gitlab/**/*"]
+alwaysApply: true
+---
+
+# GitLab Workflow Rules
+
+## Branch Strategy
+- main: production-ready code
+- develop: integration branch
+- feature/*: new features
+- bugfix/*: bug fixes
+- hotfix/*: urgent production fixes
+- release/*: release preparation
+
+## Commit Messages
+- Use conventional commit format
+- type(scope): subject
+- Types: feat, fix, docs, style, refactor, test, chore
+- Keep subject under 50 characters
+- Add body for complex changes
+- Reference issues in footer
+
+## Merge Requests
+- Create from feature branches
+- Target develop (or main for hotfix)
+- Use MR template
+- Reference related issues
+- Add meaningful description
+- Request reviews
+- Update documentation
+- Ensure CI passes
+
+## Code Review
+- Review within 24 hours
+- Check code quality
+- Verify tests exist
+- Check for security issues
+- Suggest improvements
+- Approve when satisfied
+- Leave constructive feedback
+
+## CI/CD Pipeline
+- All tests must pass
+- Code must pass linting
+- Coverage should not decrease
+- No merge if CI fails
+- Manual approval for production
+- Use environment variables
+- Tag releases
+
+## Issues
+- Use issue templates
+- Add descriptive titles
+- Include reproduction steps
+- Add labels appropriately
+- Link to related issues
+- Update status regularly
+- Close when resolved
+
+## Documentation
+- Update README for features
+- Document API changes
+- Update architecture docs
+- Keep CHANGELOG current
+- Document breaking changes
+- Include examples
+- Add migration guides
+
+## Release Process
+- Create release branch
+- Update version numbers
+- Update CHANGELOG
+- Test thoroughly
+- Tag release
+- Merge to main
+- Deploy to production
+- Merge back to develop
+
+## Security
+- No secrets in code
+- Use CI/CD variables
+- Scan for vulnerabilities
+- Update dependencies
+- Review security reports
+- Follow security guidelines
+- Report security issues privately
+

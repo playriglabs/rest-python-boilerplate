@@ -1,0 +1,97 @@
+---
+description: Rules for Python backend development with FastAPI
+globs: ["src/**/*.py", "tests/**/*.py"]
+alwaysApply: true
+---
+
+# Python Backend Development Rules
+
+## Import Standards
+- Use absolute imports (from src.module import x)
+- Never use relative imports
+- Group imports: stdlib, third-party, local
+- Use isort for import ordering
+
+## Code Style
+- Follow PEP 8 style guide
+- Use type hints for all functions
+- Maximum line length: 100 characters
+- Use Black for formatting
+- Use Ruff for linting
+
+## Async/Await
+- Use async/await for all I/O operations
+- Database operations must be async
+- External API calls must be async
+- Use AsyncSession for database sessions
+
+## Database
+- Use SQLAlchemy 2.0+ style
+- Use Mapped[] type hints for models
+- Always use async engine and sessions
+- Use Alembic for migrations
+- Never commit sensitive data
+
+## Security
+- Hash passwords with bcrypt
+- Use JWT for authentication
+- Validate all user inputs
+- Use environment variables for secrets
+- Never log sensitive data
+
+## Error Handling
+- Use HTTPException for API errors
+- Include proper status codes
+- Provide descriptive error messages
+- Log errors with context
+- Use try-except for external calls
+
+## Testing
+- Write tests for all new features
+- Use pytest for testing
+- Mock external dependencies
+- Test both success and failure cases
+- Aim for >80% code coverage
+
+## API Design
+- Use RESTful conventions
+- Version APIs (/api/v1/)
+- Use appropriate HTTP methods
+- Return proper status codes
+- Use Pydantic for validation
+
+## Documentation
+- Add docstrings to all functions
+- Use Google-style docstrings
+- Document API endpoints
+- Update README for changes
+- Include type hints
+
+## Project Structure
+- Follow layered architecture
+- Separate concerns (API, Service, Repository)
+- Keep business logic in services
+- Keep data access in repositories
+- Use dependency injection
+
+## Best Practices
+- Follow DRY principle
+- Keep functions small and focused
+- Use meaningful variable names
+- Avoid nested conditionals
+- Use early returns
+
+## Logging
+- Use structured logging (JSON)
+- Log at appropriate levels
+- Include context in logs
+- Don't log sensitive data
+- Use loguru for logging
+
+## Configuration
+- Use pydantic-settings for config
+- Store config in environment variables
+- Provide defaults where appropriate
+- Document all config options
+- Use .env for local development
+

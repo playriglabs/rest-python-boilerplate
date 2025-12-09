@@ -1,0 +1,29 @@
+{
+  "buffers": {
+    "ethereum": {
+      "ETH": {
+        "min_balance": "1.0",
+        "target_balance": "10.0",
+        "max_balance": "100.0"
+      },
+      "USDC": {
+        "min_balance": "10000",
+        "target_balance": "100000",
+        "max_balance": "1000000"
+      }
+    },
+    "polygon": {
+      "MATIC": {
+        "min_balance": "100",
+        "target_balance": "1000",
+        "max_balance": "10000"
+      },
+      "USDC": {
+        "min_balance": "10000",
+        "target_balance": "100000",
+        "max_balance": "1000000"
+      }
+    }
+  }
+}
+

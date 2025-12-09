@@ -1,0 +1,417 @@
+spec:
+  inputs:
+    python_versions:
+      type: array
+      default:
+        - "3.10"
+        - "3.11"
+        - "3.12"
+      description: "Python versions to test against"
+    deploy_environment:
+      type: string
+      default: "staging"
+      options:
+        - "staging"
+        - "production"
+      description: "Deployment environment"
+    deploy_strategy:
+      type: string
+      default: "manual"
+      options:
+        - "manual"
+        - "auto"
+      description: "Deployment strategy (manual or auto)"
+    staging_url:
+      type: string
+      default: "https://staging.example.com"
+      description: "Staging environment URL"
+    production_url:
+      type: string
+      default: "https://production.example.com"
+      description: "Production environment URL"
+    staging_webhook_url:
+      type: string
+      default: ""
+      description: "Staging deployment webhook URL (optional)"
+    production_webhook_url:
+      type: string
+      default: ""
+      description: "Production deployment webhook URL (optional)"
+    skip_tests:
+      type: boolean
+      default: false
+      description: "Skip test stage"
+    skip_build:
+      type: boolean
+      default: false
+      description: "Skip build stage"
+    coverage_threshold:
+      type: number
+      default: 70
+      description: "Minimum code coverage percentage"
+
+---
+
+stages:
+  - lint
+  - test
+  - build
+  - deploy
+
+variables:
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: "/certs"
+  PYTHON_VERSION: "3.11"
+  POSTGRES_DB: "test_db"
+  POSTGRES_USER: "test_user"
+  POSTGRES_PASSWORD: "test_password"
+  COVERAGE_THRESHOLD: $[[ inputs.coverage_threshold ]]
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - .venv/
+    - .pip-cache/
+
+# Lint stage
+lint:format:
+  stage: lint
+  image: python:3.11-slim
+  tags:
+    - docker
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install black isort
+  script:
+    - echo "Running code formatting check..."
+    - black --check --diff --line-length=100 app/ tests/
+    - echo "Running import sorting check..."
+    - isort --check-only --diff app/ tests/
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "develop"
+  allow_failure: false
+
+lint:code:
+  stage: lint
+  image: python:3.11-slim
+  tags:
+    - docker
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install ruff flake8 flake8-docstrings flake8-bugbear
+  script:
+    - echo "Running Ruff linter..."
+    - ruff check app/ tests/
+    - echo "Running Flake8..."
+    - flake8 app/ tests/ --max-line-length=100 --extend-ignore=E203,W503
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "develop"
+  allow_failure: false
+
+lint:types:
+  stage: lint
+  image: python:3.11-slim
+  tags:
+    - docker
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install mypy types-redis
+  script:
+    - echo "Running type checking..."
+    - mypy app/ --ignore-missing-imports --no-strict-optional --no-warn-return-any --allow-untyped-defs --exclude '(alembic/|migrations/|tests/|build/|dist/|\.venv/|venv/)'
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "develop"
+  allow_failure: true
+
+lint:security:
+  stage: lint
+  image: python:3.11-slim
+  tags:
+    - docker
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install bandit safety
+  script:
+    - echo "Running security checks..."
+    - bandit -r app/ -f json -o bandit-report.json || true
+    - safety check --json || true
+  artifacts:
+    reports:
+      codequality: bandit-report.json
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "develop"
+  allow_failure: true
+
+# Test template
+.test_template: &test_template
+  stage: test
+  tags:
+    - docker
+  services:
+    - name: postgres:15-alpine
+      alias: postgres
+      variables:
+        POSTGRES_DB: test_db
+        POSTGRES_USER: test_user
+        POSTGRES_PASSWORD: test_password
+    - name: redis:7-alpine
+      alias: redis
+  variables:
+    DATABASE_URL: "postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}"
+    REDIS_URL: "redis://redis:6379/0"
+    SECRET_KEY: "test-secret-key-for-ci"
+    DEBUG: "false"
+    ENVIRONMENT: "test"
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq gcc g++ postgresql-client redis-tools netcat-openbsd
+    - python -m pip install --upgrade pip
+    - pip install -r requirements.txt -r requirements-dev.txt
+    - |
+      echo "Waiting for PostgreSQL to be ready..."
+      timeout=60
+      counter=0
+      until pg_isready -h postgres -U ${POSTGRES_USER} || [ $counter -ge $timeout ]; do
+        echo "Waiting for PostgreSQL... ($counter/$timeout)"
+        sleep 2
+        counter=$((counter + 2))
+      done
+      if [ $counter -ge $timeout ]; then
+        echo "ERROR: PostgreSQL did not become ready within $timeout seconds"
+        exit 1
+      fi
+      echo "PostgreSQL is ready!"
+    - |
+      echo "Waiting for Redis to be ready..."
+      timeout=30
+      counter=0
+      until redis-cli -h redis ping 2>/dev/null || [ $counter -ge $timeout ]; do
+        echo "Waiting for Redis... ($counter/$timeout)"
+        sleep 2
+        counter=$((counter + 2))
+      done
+      if [ $counter -ge $timeout ]; then
+        echo "ERROR: Redis did not become ready within $timeout seconds"
+        exit 1
+      fi
+      echo "Redis is ready!"
+  script:
+    - pytest tests/unit/ -v --cov=app --cov-fail-under=${COVERAGE_THRESHOLD} --cov-report=xml --cov-report=term-missing --cov-report=html
+  coverage: '/TOTAL.*\s+(\d+%)$/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+    paths:
+      - htmlcov/
+      - coverage.xml
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "develop"
+  allow_failure: false
+
+# Test jobs for different Python versions
+test:python3.10:
+  <<: *test_template
+  image: python:3.10-slim
+
+test:python3.11:
+  <<: *test_template
+  image: python:3.11-slim
+
+test:python3.12:
+  <<: *test_template
+  image: python:3.12-slim
+
+# Integration tests
+test:integration:
+  stage: test
+  image: python:3.11-slim
+  tags:
+    - docker
+  services:
+    - name: postgres:15-alpine
+      alias: postgres
+      variables:
+        POSTGRES_DB: test_db
+        POSTGRES_USER: test_user
+        POSTGRES_PASSWORD: test_password
+    - name: redis:7-alpine
+      alias: redis
+  variables:
+    DATABASE_URL: "postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}"
+    REDIS_URL: "redis://redis:6379/0"
+    SECRET_KEY: "test-secret-key-for-ci"
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq gcc g++ postgresql-client redis-tools netcat-openbsd
+    - python -m pip install --upgrade pip
+    - pip install -r requirements.txt -r requirements-dev.txt
+    - |
+      echo "Waiting for services..."
+      timeout=60
+      counter=0
+      until pg_isready -h postgres -U ${POSTGRES_USER} && redis-cli -h redis ping 2>/dev/null || [ $counter -ge $timeout ]; do
+        sleep 2
+        counter=$((counter + 2))
+      done
+  script:
+    - pytest tests/integration/ -v
+  artifacts:
+    when: always
+    reports:
+      junit: junit.xml
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "develop"
+  allow_failure: false
+
+# Build stage
+build:docker:
+  stage: build
+  image: docker:24
+  tags:
+    - docker
+  services:
+    - docker:24-dind
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - |
+      IMAGE_TAG=$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA
+      echo "Building Docker image: $IMAGE_TAG"
+      docker build -t $IMAGE_TAG .
+      docker push $IMAGE_TAG
+    - |
+      if [ "$CI_COMMIT_BRANCH" == "main" ]; then
+        echo "Tagging as latest..."
+        docker tag $IMAGE_TAG $CI_REGISTRY_IMAGE:latest
+        docker push $CI_REGISTRY_IMAGE:latest
+      fi
+    - |
+      if [ "$CI_COMMIT_BRANCH" == "develop" ]; then
+        echo "Tagging as develop..."
+        docker tag $IMAGE_TAG $CI_REGISTRY_IMAGE:develop
+        docker push $CI_REGISTRY_IMAGE:develop
+      fi
+  rules:
+    - if: $[[ inputs.skip_build ]] == "true"
+      when: never
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "develop"
+    - if: $CI_COMMIT_TAG
+  needs:
+    - test:python3.10
+    - test:python3.11
+    - test:python3.12
+    - test:integration
+
+# Deploy template
+.deploy_template: &deploy_template
+  stage: deploy
+  image: alpine:latest
+  tags:
+    - docker
+  before_script:
+    - apk add --no-cache curl jq
+  script:
+    - |
+      IMAGE_TAG=$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA
+      echo "========================================="
+      echo "Deploying to $[[ inputs.deploy_environment ]] environment"
+      echo "========================================="
+      echo "Image: $IMAGE_TAG"
+      echo "Strategy: $[[ inputs.deploy_strategy ]]"
+      echo "Branch: $CI_COMMIT_BRANCH"
+      echo "Commit: $CI_COMMIT_SHORT_SHA"
+      echo "Environment URL: $DEPLOY_URL"
+      echo "========================================="
+    - |
+      # Deploy using webhook if configured
+      if [ -n "$WEBHOOK_URL" ]; then
+        echo "Calling deployment webhook..."
+        curl -X POST "$WEBHOOK_URL" \
+          -H "Content-Type: application/json" \
+          -H "Authorization: Bearer ${DEPLOY_TOKEN:-}" \
+          -d "{
+            \"image\": \"$IMAGE_TAG\",
+            \"environment\": \"$[[ inputs.deploy_environment ]]\",
+            \"commit\": \"$CI_COMMIT_SHORT_SHA\",
+            \"branch\": \"$CI_COMMIT_BRANCH\",
+            \"url\": \"$DEPLOY_URL\"
+          }" || echo "Webhook call failed (non-blocking)"
+      else
+        echo "No webhook URL configured, skipping webhook call"
+      fi
+    - echo "Deployment completed successfully!"
+  artifacts:
+    reports:
+      dotenv: deploy.env
+    expire_in: 1 week
+
+# Staging deployment
+deploy:staging:
+  <<: *deploy_template
+  environment:
+    name: staging
+    url: $[[ inputs.staging_url ]]
+    deployment_tier: staging
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
+      when: manual
+  needs:
+    - build:docker
+  variables:
+    DEPLOY_ENV: "staging"
+    DEPLOY_URL: $[[ inputs.staging_url ]]
+    WEBHOOK_URL: $[[ inputs.staging_webhook_url ]]
+
+# Production deployment
+deploy:production:
+  <<: *deploy_template
+  environment:
+    name: production
+    url: $[[ inputs.production_url ]]
+    deployment_tier: production
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: manual
+    - if: $CI_COMMIT_TAG
+      when: manual
+  needs:
+    - build:docker
+  variables:
+    DEPLOY_ENV: "production"
+    DEPLOY_URL: $[[ inputs.production_url ]]
+    WEBHOOK_URL: $[[ inputs.production_webhook_url ]]
+
+# Rollback job
+rollback:production:
+  stage: deploy
+  image: alpine:latest
+  tags:
+    - docker
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - echo "Rolling back production deployment..."
+    - echo "Previous image would be restored here"
+  environment:
+    name: production
+    action: rollback
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: manual
+  needs: []

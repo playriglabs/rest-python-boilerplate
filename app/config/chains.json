@@ -1,0 +1,25 @@
+{
+  "chains": [
+    {
+      "id": 1,
+      "name": "ethereum",
+      "display_name": "Ethereum",
+      "rpc_url": "https://eth-mainnet.example.com",
+      "chain_id": 1,
+      "native_token": "ETH",
+      "explorer_url": "https://etherscan.io",
+      "is_active": true
+    },
+    {
+      "id": 137,
+      "name": "polygon",
+      "display_name": "Polygon",
+      "rpc_url": "https://polygon-rpc.example.com",
+      "chain_id": 137,
+      "native_token": "MATIC",
+      "explorer_url": "https://polygonscan.com",
+      "is_active": true
+    }
+  ]
+}
+
