@@ -106,7 +106,7 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
-        stages: [commit]
+        stages: [pre-commit]
 
       - id: test-unit
         name: test-unit
@@ -114,7 +114,7 @@ repos:
         language: system
         pass_filenames: false
         always_run: false
-        stages: [push]
+        stages: [pre-push]
 
 # Configuration
 ci:
