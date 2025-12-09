@@ -11,7 +11,6 @@ from app.api.v1.health import health_check
 @pytest.mark.asyncio
 async def test_health_check_healthy():
     """Test health check with healthy database."""
-
     mock_db = MagicMock(spec=AsyncSession)
     mock_db.execute = AsyncMock()
 
