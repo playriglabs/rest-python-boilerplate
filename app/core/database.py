@@ -1,4 +1,5 @@
 """Database connection and session management."""
+
 from collections.abc import AsyncGenerator
 from typing import Any
 
@@ -24,6 +25,7 @@ class Base(DeclarativeBase):
 # Lazy initialization to prevent connection on import
 engine: AsyncEngine | None = None
 
+
 def get_engine() -> AsyncEngine:
     """Get or create database engine."""
     global engine
@@ -35,6 +37,7 @@ def get_engine() -> AsyncEngine:
             max_overflow=settings.DATABASE_MAX_OVERFLOW,
         )
     return engine
+
 
 def get_session_maker() -> async_sessionmaker[AsyncSession]:
     """Get session maker."""
@@ -71,4 +74,3 @@ async def close_db() -> None:
     """Close database connection."""
     if engine is not None:
         await engine.dispose()
-

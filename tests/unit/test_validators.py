@@ -1,4 +1,5 @@
 """Test validators."""
+
 import pytest
 
 from app.utils.validators import validate_password_strength, validate_username
@@ -35,4 +36,3 @@ def test_validate_password_strength(password: str, expected: bool):
 def test_validate_username(username: str, expected: bool):
     """Test username validation."""
     assert validate_username(username) == expected
-

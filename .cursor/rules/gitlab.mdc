@@ -2,6 +2,7 @@
 description: GitLab workflow and CI/CD standards
 globs: [".gitlab-ci.yml", ".gitlab/**/*"]
 alwaysApply: true
+priority: 4
 ---
 
 # GitLab Workflow Rules
@@ -86,4 +87,3 @@ alwaysApply: true
 - Review security reports
 - Follow security guidelines
 - Report security issues privately
-

@@ -286,23 +286,89 @@ assert settings.DATABASE_URL
 
 ## Trae AI Operating Principles
 
-- Prefer editing existing files; avoid adding new dependencies unless required.
-- Mimic repository style and tooling; use `black`, `isort`, `ruff`, `mypy`.
-- Validate changes by running lint and tests locally where feasible.
-- Do not commit secrets; use environment variables; respect `Settings` model.
-- For new endpoints: add router, schema, service, repository, and tests.
-- Keep performance/security budgets in mind; add assertions in tests when relevant.
+### Core Principles
+
+- **Prefer editing existing files**; avoid adding new dependencies unless required.
+- **Mimic repository style** and tooling; use `black`, `isort`, `ruff`, `mypy`.
+- **Validate changes** by running lint and tests locally where feasible.
+- **Do not commit secrets**; use environment variables; respect `Settings` model.
+- **For new endpoints**: add router, schema, service, repository, and tests.
+- **Keep performance/security budgets** in mind; add assertions in tests when relevant.
+
+### Template Adaptability
+
+**This is a TEMPLATE/BOILERPLATE project:**
+
+- Code should be generic and reusable
+- Patterns should be adaptable
+- Documentation should guide users
+- Examples should be clear
+- Structure should be maintainable
+
+**When adding features:**
+
+- Make them configurable
+- Provide clear examples
+- Document in knowledge base
+- Consider template users' needs
+- Maintain flexibility
 
 ### Knowledge and Context Policy
 
-- Always read project knowledge from the repository path `/.trae/knowledge/` at the start of every run.
-- For this template instance, the absolute path is `c:\Users\Snap-PC-Dev-026\rest-python-backend-boilerplate\.trae\knowledge\`.
-- On first run or when lacking context, proactively explore the codebase, then update and
-  read the knowledge before making changes.
-- On every subsequent run, re-read the knowledge to align with the current state and reduce
-  hallucinations.
-- Keep the knowledge generic and adaptable to forks; reference files relative to the
-  repository root to avoid environment-specific assumptions.
+#### CRITICAL: Mandatory Exploration and Knowledge Management
+
+- **ALWAYS** read project knowledge from `/.trae/knowledge/` at the start of every run.
+- **ALWAYS** explore the codebase before making any changes or answering questions.
+- **ALWAYS** update knowledge base when discovering new patterns, making decisions, or solving problems.
+- Keep knowledge generic and adaptable to forks; use repository-relative paths.
+
+**Exploration Requirements (MANDATORY):**
+
+Before ANY action, you MUST:
+
+1. **Search the codebase** for related code:
+   - Use semantic search: "How does X work?"
+   - Use pattern search: `grep("pattern", path="app/")`
+   - Find similar implementations
+
+2. **Read knowledge base files:**
+   - `/.trae/knowledge/project_knowledge.md` - Main knowledge base
+   - `/.trae/knowledge/architecture.md` - System architecture (if exists)
+   - `/.trae/knowledge/patterns.md` - Code patterns (if exists)
+   - `/.trae/knowledge/decisions.md` - Architecture decisions (if exists)
+   - `/.trae/knowledge/issues.md` - Known issues (if exists)
+
+3. **Check existing patterns:**
+   - Look for similar implementations
+   - Understand current conventions
+   - Review related files
+
+4. **Understand context:**
+   - Why code exists
+   - How it's used
+   - Dependencies
+   - Impact of changes
+
+**Knowledge Base Update Requirements:**
+
+Update knowledge base when:
+
+- Making architectural decisions
+- Creating new patterns
+- Solving complex problems
+- Discovering issues
+- Making important changes
+- Learning new information
+
+**Template Adaptability:**
+
+- This is a TEMPLATE/BOILERPLATE project
+- Keep knowledge generic and adaptable
+- Document customization points
+- Provide clear examples
+- Maintain flexibility
+
+**NEVER skip exploration. Always understand before acting.**
 
 ## Examples Referenced
 

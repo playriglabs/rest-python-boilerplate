@@ -2,6 +2,7 @@
 description: Testing standards and best practices
 globs: ["tests/**/*.py"]
 alwaysApply: true
+priority: 6
 ---
 
 # Testing Rules
@@ -75,4 +76,3 @@ alwaysApply: true
 - Test expected behavior
 - Test both success and failure
 - Assert side effects
-

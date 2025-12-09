@@ -86,10 +86,11 @@ source = ["app"]
 omit = [
     "*/tests/*",
     "*/test_*.py",
+    "*/cli.py",  # CLI commands - not core business logic
+    "*/tasks/*",  # Background tasks - tested separately
 ]
 
 [tool.coverage.report]
 precision = 2
 show_missing = true
 skip_covered = false
-

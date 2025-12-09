@@ -1,4 +1,5 @@
 """Custom validators."""
+
 import re
 
 
@@ -24,4 +25,3 @@ def validate_username(username: str) -> bool:
     if not re.match(r"^[a-zA-Z0-9_-]+$", username):
         return False
     return True
-

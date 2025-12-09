@@ -2,7 +2,7 @@
 
 ## Base URL
 
-```
+```text
 http://localhost:8000/api/v1
 ```
 
@@ -11,7 +11,8 @@ http://localhost:8000/api/v1
 Most endpoints require authentication using JWT tokens.
 
 ### Headers
-```
+
+```text
 Authorization: Bearer <access_token>
 ```
 
@@ -23,7 +24,8 @@ Authorization: Bearer <access_token>
 
 Check API health status.
 
-**Response**
+#### Response
+
 ```json
 {
   "status": "healthy",
@@ -39,7 +41,8 @@ Check API health status.
 
 Authenticate user and receive tokens.
 
-**Request**
+##### Request Body
+
 ```json
 {
   "email": "user@example.com",
@@ -47,7 +50,8 @@ Authenticate user and receive tokens.
 }
 ```
 
-**Response**
+##### Response
+
 ```json
 {
   "access_token": "eyJ0eXAiOiJKV1QiLCJhbGc...",
@@ -60,14 +64,16 @@ Authenticate user and receive tokens.
 
 Refresh access token.
 
-**Request**
+##### Request Body
+
 ```json
 {
   "refresh_token": "eyJ0eXAiOiJKV1QiLCJhbGc..."
 }
 ```
 
-**Response**
+##### Response
+
 ```json
 {
   "access_token": "eyJ0eXAiOiJKV1QiLCJhbGc...",
@@ -84,7 +90,8 @@ Refresh access token.
 
 Create new user.
 
-**Request**
+##### Request Body
+
 ```json
 {
   "email": "user@example.com",
@@ -93,7 +100,8 @@ Create new user.
 }
 ```
 
-**Response** (201 Created)
+##### Response (201 Created)
+
 ```json
 {
   "id": 1,
@@ -110,7 +118,8 @@ Create new user.
 
 Get user by ID. Requires authentication.
 
-**Response**
+##### Response
+
 ```json
 {
   "id": 1,
@@ -128,6 +137,7 @@ Get user by ID. Requires authentication.
 ## Error Responses
 
 ### 400 Bad Request
+
 ```json
 {
   "detail": "Validation error message"
@@ -135,6 +145,7 @@ Get user by ID. Requires authentication.
 ```
 
 ### 401 Unauthorized
+
 ```json
 {
   "detail": "Invalid authentication credentials"
@@ -142,6 +153,7 @@ Get user by ID. Requires authentication.
 ```
 
 ### 404 Not Found
+
 ```json
 {
   "detail": "Resource not found"
@@ -149,6 +161,7 @@ Get user by ID. Requires authentication.
 ```
 
 ### 500 Internal Server Error
+
 ```json
 {
   "detail": "Internal server error"
@@ -164,11 +177,12 @@ Get user by ID. Requires authentication.
 
 List endpoints support pagination:
 
-```
+```text
 GET /users?skip=0&limit=10
 ```
 
-**Response**
+### Response Format
+
 ```json
 {
   "items": [...],
@@ -177,4 +191,3 @@ GET /users?skip=0&limit=10
   "limit": 10
 }
 ```
-

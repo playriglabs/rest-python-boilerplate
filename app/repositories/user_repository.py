@@ -1,5 +1,4 @@
 """User repository."""
-from typing import Optional
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -15,13 +14,12 @@ class UserRepository(BaseRepository[User]):
         """Initialize user repository."""
         super().__init__(User)
 
-    async def get_by_email(self, db: AsyncSession, email: str) -> Optional[User]:
+    async def get_by_email(self, db: AsyncSession, email: str) -> User | None:
         """Get user by email."""
         result = await db.execute(select(User).where(User.email == email))
         return result.scalar_one_or_none()
 
-    async def get_by_username(self, db: AsyncSession, username: str) -> Optional[User]:
+    async def get_by_username(self, db: AsyncSession, username: str) -> User | None:
         """Get user by username."""
         result = await db.execute(select(User).where(User.username == username))
         return result.scalar_one_or_none()
-

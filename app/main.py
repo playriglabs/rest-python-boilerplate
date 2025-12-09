@@ -1,5 +1,7 @@
 """Main application entry point."""
+
 from contextlib import asynccontextmanager
+from typing import Any
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,7 +17,7 @@ settings = get_settings()
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(app: FastAPI) -> Any:
     """Application lifespan manager."""
     # Startup
     setup_logging()
@@ -52,7 +54,7 @@ app.include_router(api_v1_router, prefix=settings.API_V1_PREFIX)
 
 
 @app.get("/")
-async def root():
+async def root() -> dict:
     """Root endpoint."""
     return {
         "message": f"Welcome to {settings.APP_NAME}",
@@ -70,4 +72,3 @@ if __name__ == "__main__":
         port=settings.PORT,
         reload=settings.DEBUG,
     )
-

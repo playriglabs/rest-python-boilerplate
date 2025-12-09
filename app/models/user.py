@@ -1,4 +1,5 @@
 """User model."""
+
 from datetime import datetime
 
 from sqlalchemy import Boolean, DateTime, String
@@ -29,4 +30,3 @@ class User(Base):
     def __repr__(self) -> str:
         """String representation."""
         return f"<User(id={self.id}, username={self.username})>"
-

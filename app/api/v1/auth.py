@@ -1,4 +1,5 @@
 """Authentication endpoints."""
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -31,4 +32,3 @@ async def refresh_token(
         status_code=status.HTTP_501_NOT_IMPLEMENTED,
         detail="Not implemented",
     )
-

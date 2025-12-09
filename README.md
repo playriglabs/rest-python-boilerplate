@@ -23,7 +23,7 @@ Professional REST API template for GitLab projects using FastAPI, SQLAlchemy, an
 
 ## 📁 Project Structure
 
-```
+```text
 .
 ├── app/                      # Application source code
 │   ├── api/                  # API endpoints
@@ -67,18 +67,21 @@ Professional REST API template for GitLab projects using FastAPI, SQLAlchemy, an
 ### Installation
 
 1. **Clone repository**
+
 ```bash
 git clone <repository-url>
 cd rest-python-backend-boilerplate
 ```
 
-2. **Create virtual environment**
+1. **Create virtual environment**
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 ```
 
-3. **Install dependencies & setup**
+1. **Install dependencies & setup**
+
 ```bash
 make setup
 # Or manually:
@@ -87,18 +90,21 @@ make setup
 # git config commit.template .gitmessage
 ```
 
-4. **Configure environment**
+1. **Configure environment**
+
 ```bash
 cp .env.example .env
 # Edit .env with your configuration
 ```
 
-5. **Run migrations**
+1. **Run migrations**
+
 ```bash
 alembic upgrade head
 ```
 
-6. **Start server**
+1. **Start server**
+
 ```bash
 python -m app.main
 # Or use CLI
@@ -106,9 +112,10 @@ python -m app.cli run-server
 ```
 
 Visit:
-- API: http://localhost:8000
-- Docs: http://localhost:8000/docs
-- ReDoc: http://localhost:8000/redoc
+
+- API: <http://localhost:8000>
+- Docs: <http://localhost:8000/docs>
+- ReDoc: <http://localhost:8000/redoc>
 
 ### Using Docker
 
@@ -222,16 +229,19 @@ alembic downgrade -1
 ## 🧪 Testing
 
 ### Unit Tests
+
 ```bash
 pytest tests/unit/ -v
 ```
 
 ### Integration Tests
+
 ```bash
 pytest tests/integration/ -v
 ```
 
 ### Coverage Report
+
 ```bash
 pytest --cov=src --cov-report=html
 open htmlcov/index.html
@@ -242,6 +252,7 @@ open htmlcov/index.html
 ### Environment Variables
 
 Required variables:
+
 - `DATABASE_URL` - PostgreSQL connection string
 - `REDIS_URL` - Redis connection string
 - `SECRET_KEY` - JWT secret key
@@ -256,12 +267,14 @@ docker run -p 8000:8000 --env-file .env api:latest
 ### CI/CD Pipeline
 
 GitLab CI/CD pipeline includes:
+
 1. **Lint** - Code formatting, linting, type checking, security scans
 2. **Test** - Unit and integration tests on Python 3.10, 3.11, 3.12
 3. **Build** - Build and push Docker images
 4. **Deploy** - Deploy to staging/production (manual)
 
 **Features:**
+
 - Configurable inputs (coverage threshold, Python versions, etc.)
 - Parallel test execution
 - PostgreSQL + Redis services
@@ -284,6 +297,7 @@ See [CI/CD Documentation](.gitlab/CI_README.md) for details.
 See [Contributing Guide](docs/CONTRIBUTING.md) for detailed workflow.
 
 ### Pre-commit Hooks
+
 - ✅ Code formatting (Black, isort)
 - ✅ Linting (Ruff)
 - ✅ Type checking (MyPy)
@@ -293,11 +307,13 @@ See [Contributing Guide](docs/CONTRIBUTING.md) for detailed workflow.
 ## 📝 GitLab Templates
 
 ### Issue Templates
+
 - Bug Report
 - Feature Request
 - Task
 
 ### Merge Request Template
+
 - Description
 - Related issues
 - Type of change
@@ -307,6 +323,7 @@ See [Contributing Guide](docs/CONTRIBUTING.md) for detailed workflow.
 ## 🏗️ Architecture
 
 Layered architecture:
+
 1. **API Layer** - Request/response handling
 2. **Service Layer** - Business logic
 3. **Repository Layer** - Data access
@@ -331,8 +348,8 @@ MIT License
 ## 🙋 Support
 
 Create an issue in GitLab for:
+
 - Bug reports
 - Feature requests
 - Questions
 - Documentation improvements
-

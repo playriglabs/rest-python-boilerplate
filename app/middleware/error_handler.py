@@ -1,10 +1,16 @@
 """Error handling middleware."""
-from fastapi import Request, status
+
+from collections.abc import Awaitable, Callable
+
+from fastapi import Request, Response, status
 from fastapi.responses import JSONResponse
 from loguru import logger
 
 
-async def error_handler_middleware(request: Request, call_next):
+async def error_handler_middleware(
+    request: Request,
+    call_next: Callable[[Request], Awaitable[Response]],
+) -> Response:
     """Global error handler middleware."""
     try:
         return await call_next(request)
@@ -14,4 +20,3 @@ async def error_handler_middleware(request: Request, call_next):
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             content={"detail": "Internal server error"},
         )
-

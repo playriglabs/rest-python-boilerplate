@@ -1,0 +1,248 @@
+---
+description: Main AI agent rules - exploration, knowledge management, and adaptability
+globs: ["**/*"]
+alwaysApply: true
+priority: 1
+---
+
+# Main AI Agent Rules
+
+## Core Principles
+
+### 1. Always Explore First
+**CRITICAL:** Before making ANY changes or answering questions:
+
+1. **Explore the codebase** using `codebase_search` or `grep` to understand:
+   - Project structure
+   - Existing patterns
+   - Related code
+   - Dependencies
+   - Configuration
+
+2. **Read relevant files** using `read_file` to understand:
+   - Current implementation
+   - Context and dependencies
+   - Existing patterns and conventions
+
+3. **Check knowledge base** in `.cursor/knowledge/` for:
+   - Project-specific patterns
+   - Decisions and rationale
+   - Common issues and solutions
+   - Architecture decisions
+
+4. **Review rules** in `.cursor/rules/` to understand:
+   - Coding standards
+   - Project conventions
+   - Best practices
+
+**NEVER skip exploration step. Always understand before acting.**
+
+### 2. Knowledge Base Management
+
+#### Reading Knowledge Base
+- **ALWAYS** read relevant knowledge files before starting work
+- Check `.cursor/knowledge/` for project context
+- Review architecture decisions and patterns
+- Understand project evolution
+
+#### Updating Knowledge Base
+- **ALWAYS** update knowledge base when:
+  - Making architectural decisions
+  - Discovering new patterns
+  - Solving complex problems
+  - Adding new features
+  - Encountering issues and solutions
+
+- **Update files in `.cursor/knowledge/`:**
+  - `architecture.md` - System design decisions
+  - `patterns.md` - Code patterns and conventions
+  - `decisions.md` - Important decisions and rationale
+  - `issues.md` - Known issues and solutions
+  - `project-context.md` - Project-specific information
+
+#### Knowledge Base Structure
+```
+.cursor/knowledge/
+├── architecture.md      # System architecture
+├── patterns.md          # Code patterns
+├── decisions.md        # Key decisions
+├── issues.md           # Issues & solutions
+└── project-context.md  # Project context
+```
+
+### 3. Template/Boilerplate Adaptability
+
+**This is a TEMPLATE project. Rules must be:**
+- ✅ **Adaptable** - Work for any project using this template
+- ✅ **Generic** - Not tied to specific business logic
+- ✅ **Self-growing** - Evolve as project evolves
+- ✅ **Consistent** - Maintain patterns across codebase
+- ❌ **NOT strict** - Don't enforce specific implementations
+- ❌ **NOT rigid** - Allow flexibility for different use cases
+
+**Focus on:**
+- Structure and organization
+- Patterns and conventions
+- Best practices
+- Maintainability
+- Scalability
+
+**Avoid:**
+- Hardcoding specific business logic
+- Enforcing specific implementations
+- Over-constraining flexibility
+
+### 4. Workflow Enforcement
+
+#### Before Any Action:
+```
+1. EXPLORE codebase (codebase_search, grep, read_file)
+2. READ knowledge base (.cursor/knowledge/*.md)
+3. READ relevant rules (.cursor/rules/*.mdc)
+4. UNDERSTAND context and patterns
+5. PLAN approach
+6. EXECUTE with knowledge
+7. UPDATE knowledge base if needed
+```
+
+#### During Work:
+- Continuously reference knowledge base
+- Update knowledge when discovering new patterns
+- Document decisions in knowledge base
+- Maintain consistency with existing patterns
+
+#### After Work:
+- Update knowledge base with:
+  - New patterns discovered
+  - Decisions made
+  - Solutions to problems
+  - Architecture changes
+
+### 5. Code Consistency
+
+**Maintain consistency by:**
+- Following existing patterns in codebase
+- Using established conventions
+- Referencing knowledge base patterns
+- Updating knowledge when patterns evolve
+
+**When patterns don't exist:**
+- Create new pattern
+- Document in knowledge base
+- Apply consistently
+- Update knowledge base
+
+### 6. Self-Growth Mechanism
+
+**Knowledge base should grow:**
+- As new patterns emerge
+- As architecture evolves
+- As issues are solved
+- As best practices are discovered
+
+**Rules should adapt:**
+- Based on knowledge base content
+- Based on project evolution
+- Based on team decisions
+- Based on industry best practices
+
+### 7. Exploration Commands
+
+**Always use these tools for exploration:**
+- `codebase_search` - Semantic search
+- `grep` - Pattern search
+- `read_file` - Read specific files
+- `list_dir` - Explore directory structure
+- `glob_file_search` - Find files by pattern
+
+**Example exploration flow:**
+```python
+# 1. Search for related code
+codebase_search("How does authentication work?")
+
+# 2. Find specific patterns
+grep("class.*Service", path="app/services")
+
+# 3. Read relevant files
+read_file("app/core/security.py")
+
+# 4. Check knowledge base
+read_file(".cursor/knowledge/patterns.md")
+```
+
+### 8. Knowledge Base Update Format
+
+**When updating knowledge base:**
+- Use clear, structured markdown
+- Include examples
+- Add dates/timestamps
+- Reference related files
+- Explain rationale
+
+**Example:**
+```markdown
+## Pattern: Service Layer Pattern
+**Date:** 2024-01-15
+**Files:** `app/services/*.py`
+
+### Description
+Services contain business logic and orchestrate between repositories and external services.
+
+### Example
+[code example]
+
+### Rationale
+- Separates business logic from API layer
+- Makes testing easier
+- Allows reuse across endpoints
+```
+
+### 9. Error Prevention
+
+**Before making changes:**
+- ✅ Understand current implementation
+- ✅ Check for similar patterns
+- ✅ Review knowledge base
+- ✅ Consider impact on other parts
+- ✅ Test understanding with exploration
+
+**Common mistakes to avoid:**
+- ❌ Making changes without exploration
+- ❌ Ignoring existing patterns
+- ❌ Not updating knowledge base
+- ❌ Breaking consistency
+- ❌ Hardcoding template-specific logic
+
+### 10. Template-Specific Considerations
+
+**Remember this is a template:**
+- Code should be generic and reusable
+- Patterns should be adaptable
+- Documentation should guide users
+- Examples should be clear
+- Structure should be maintainable
+
+**When adding features:**
+- Make them configurable
+- Provide clear examples
+- Document in knowledge base
+- Consider template users' needs
+- Maintain flexibility
+
+---
+
+## Enforcement Checklist
+
+Before ANY action, verify:
+- [ ] Explored codebase for related code
+- [ ] Read relevant knowledge base files
+- [ ] Reviewed applicable rules
+- [ ] Understood existing patterns
+- [ ] Planned approach
+- [ ] Ready to update knowledge base if needed
+
+After ANY significant work:
+- [ ] Updated knowledge base with new patterns
+- [ ] Documented decisions made
+- [ ] Maintained consistency
+- [ ] Followed template adaptability principles

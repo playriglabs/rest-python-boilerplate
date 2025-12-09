@@ -1,4 +1,5 @@
 """Health check endpoints."""
+
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -12,7 +13,9 @@ router = APIRouter()
 async def health_check(db: AsyncSession = Depends(get_db)) -> HealthResponse:
     """Health check endpoint."""
     try:
-        await db.execute("SELECT 1")
+        from sqlalchemy import text
+
+        await db.execute(text("SELECT 1"))
         database_status = "healthy"
     except Exception:
         database_status = "unhealthy"
@@ -21,4 +24,3 @@ async def health_check(db: AsyncSession = Depends(get_db)) -> HealthResponse:
         status="healthy",
         database=database_status,
     )
-

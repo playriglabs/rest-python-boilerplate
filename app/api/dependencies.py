@@ -1,5 +1,4 @@
 """API dependencies."""
-from typing import Optional
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -31,7 +30,7 @@ async def get_current_user(
             detail="Invalid token type",
         )
 
-    user_id: Optional[int] = payload.get("sub")
+    user_id: int | None = payload.get("sub")
     if user_id is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -48,4 +47,3 @@ async def get_current_active_user(
     """Get current active user."""
     # TODO: Check if user is active
     return current_user
-

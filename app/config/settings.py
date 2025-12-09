@@ -1,6 +1,6 @@
 """Application settings."""
+
 from functools import lru_cache
-from typing import Optional
 
 from pydantic_settings import BaseSettings
 
@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     PORT: int = 8000
 
     # Database
-    DATABASE_URL: str = "postgresql://user:password@localhost:5432/dbname"
+    DATABASE_URL: str = "postgresql+asyncpg://user:password@localhost:5432/dbname"
     DATABASE_POOL_SIZE: int = 20
     DATABASE_MAX_OVERFLOW: int = 10
 
@@ -45,8 +45,8 @@ class Settings(BaseSettings):
 
     # API
     API_V1_PREFIX: str = "/api/v1"
-    DOCS_URL: Optional[str] = "/docs"
-    REDOC_URL: Optional[str] = "/redoc"
+    DOCS_URL: str | None = "/docs"
+    REDOC_URL: str | None = "/redoc"
 
     class Config:
         """Pydantic config."""
@@ -60,4 +60,3 @@ class Settings(BaseSettings):
 def get_settings() -> Settings:
     """Get cached settings instance."""
     return Settings()
-

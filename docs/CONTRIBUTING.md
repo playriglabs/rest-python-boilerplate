@@ -3,6 +3,7 @@
 ## Getting Started
 
 ### Prerequisites
+
 - Python 3.11+
 - Git
 - PostgreSQL 15+
@@ -11,33 +12,39 @@
 ### Initial Setup
 
 1. **Fork and clone repository**
+
 ```bash
 git clone <your-fork-url>
 cd rest-python-backend-boilerplate
 ```
 
-2. **Setup development environment**
+1. **Setup development environment**
+
 ```bash
 make setup
 ```
 
 This will:
+
 - Install dependencies
 - Setup pre-commit hooks
 - Configure commit template
 
-3. **Create environment file**
+1. **Create environment file**
+
 ```bash
 cp .env.example .env
 # Edit .env with your local configuration
 ```
 
-4. **Start services**
+1. **Start services**
+
 ```bash
 docker-compose up -d db redis
 ```
 
-5. **Run migrations**
+1. **Run migrations**
+
 ```bash
 make migrate
 ```
@@ -45,12 +52,14 @@ make migrate
 ## Development Workflow
 
 ### 1. Create Issue
+
 - Use appropriate issue template
 - Provide clear description
 - Add labels
 - Link related issues
 
 ### 2. Create Branch
+
 ```bash
 git checkout develop
 git pull origin develop
@@ -58,6 +67,7 @@ git checkout -b feature/123-feature-name
 ```
 
 Branch naming:
+
 - `feature/123-description` - New features
 - `bugfix/123-description` - Bug fixes
 - `hotfix/123-description` - Urgent fixes
@@ -66,6 +76,7 @@ Branch naming:
 ### 3. Development
 
 #### Code Style
+
 - Follow PEP 8
 - Use type hints
 - Write docstrings
@@ -73,7 +84,9 @@ Branch naming:
 - Use meaningful names
 
 #### Pre-commit Hooks
+
 Pre-commit hooks run automatically on `git commit`:
+
 - Code formatting (Black, isort)
 - Linting (Ruff)
 - Type checking (MyPy)
@@ -81,16 +94,19 @@ Pre-commit hooks run automatically on `git commit`:
 - Test coverage (minimum 70%)
 
 Run manually:
+
 ```bash
 make pre-commit
 ```
 
 Skip hooks (not recommended):
+
 ```bash
 git commit --no-verify
 ```
 
 #### Writing Tests
+
 Always write tests for new features:
 
 ```python
@@ -101,15 +117,16 @@ def test_feature():
     """Test feature description."""
     # Arrange
     input_data = {...}
-    
+
     # Act
     result = my_function(input_data)
-    
+
     # Assert
     assert result == expected_output
 ```
 
 Run tests:
+
 ```bash
 make test                    # All tests
 pytest tests/unit/ -v       # Unit tests only
@@ -117,9 +134,11 @@ pytest -k test_feature      # Specific test
 ```
 
 #### Code Coverage
+
 Minimum coverage: 70%
 
 Check coverage:
+
 ```bash
 pytest --cov=app --cov-report=html
 # Open htmlcov/index.html
@@ -128,6 +147,7 @@ pytest --cov=app --cov-report=html
 ### 4. Commit Changes
 
 Use conventional commit format:
+
 ```bash
 git add .
 git commit
@@ -135,7 +155,8 @@ git commit
 ```
 
 Format:
-```
+
+```text
 type(scope): subject
 
 body
@@ -144,6 +165,7 @@ footer
 ```
 
 Types:
+
 - `feat`: New feature
 - `fix`: Bug fix
 - `docs`: Documentation
@@ -155,7 +177,8 @@ Types:
 - `ci`: CI/CD
 
 Example:
-```
+
+```text
 feat(auth): add JWT refresh token functionality
 
 Implement refresh token endpoint to allow users to obtain
@@ -165,6 +188,7 @@ Closes #123
 ```
 
 ### 5. Push Changes
+
 ```bash
 git push origin feature/123-feature-name
 ```
@@ -185,12 +209,14 @@ git push origin feature/123-feature-name
 ### 7. Code Review
 
 #### For Authors
+
 - Respond to feedback promptly
 - Make requested changes
 - Push updates to same branch
 - Request re-review when ready
 
 #### For Reviewers
+
 - Review within 24 hours
 - Be constructive and respectful
 - Check:
@@ -204,6 +230,7 @@ git push origin feature/123-feature-name
 ### 8. Merge
 
 After approval:
+
 1. Ensure CI passes
 2. Rebase if needed
 3. Squash commits if requested
@@ -213,6 +240,7 @@ After approval:
 ## Code Quality Standards
 
 ### Python Code
+
 ```python
 from typing import Optional
 
@@ -226,14 +254,14 @@ async def create_user(
     user_data: UserCreate,
 ) -> User:
     """Create new user.
-    
+
     Args:
         db: Database session
         user_data: User creation data
-        
+
     Returns:
         Created user instance
-        
+
     Raises:
         ValueError: If user already exists
     """
@@ -242,6 +270,7 @@ async def create_user(
 ```
 
 ### Testing
+
 - Test all public functions
 - Test edge cases
 - Test error conditions
@@ -249,6 +278,7 @@ async def create_user(
 - Mock external dependencies
 
 ### Documentation
+
 - Docstrings for all public functions
 - Type hints everywhere
 - Update README for features
@@ -260,6 +290,7 @@ async def create_user(
 The pre-commit hooks run automatically before each commit.
 
 ### Included Checks
+
 1. **Formatting**
    - Black (code formatting)
    - isort (import sorting)
@@ -287,6 +318,7 @@ The pre-commit hooks run automatically before each commit.
    - Merge conflict check
 
 ### Manual Run
+
 ```bash
 # All hooks on all files
 pre-commit run --all-files
@@ -299,6 +331,7 @@ pre-commit run
 ```
 
 ### Update Hooks
+
 ```bash
 pre-commit autoupdate
 ```
@@ -308,6 +341,7 @@ pre-commit autoupdate
 ### Pre-commit Failing
 
 **Black formatting issues:**
+
 ```bash
 black src/ tests/
 git add .
@@ -315,6 +349,7 @@ git commit
 ```
 
 **Import sorting issues:**
+
 ```bash
 isort src/ tests/
 git add .
@@ -322,17 +357,20 @@ git commit
 ```
 
 **Linting errors:**
+
 ```bash
 ruff check src/ tests/ --fix
 ```
 
 **Type errors:**
+
 ```bash
 mypy src/
 # Fix type issues in code
 ```
 
 **Coverage below 70%:**
+
 ```bash
 # Add more tests
 pytest --cov=app --cov-report=term-missing
@@ -362,6 +400,7 @@ pytest --pdb
 ## Best Practices
 
 ### Do's ✅
+
 - Write tests first (TDD)
 - Keep commits atomic
 - Update documentation
@@ -371,6 +410,7 @@ pytest --pdb
 - Follow style guide
 
 ### Don'ts ❌
+
 - Skip tests
 - Commit directly to main/develop
 - Ignore CI failures
@@ -394,4 +434,3 @@ pytest --pdb
 - [Pytest Documentation](https://docs.pytest.org/)
 - [Pre-commit Documentation](https://pre-commit.com/)
 - [Conventional Commits](https://www.conventionalcommits.org/)
-

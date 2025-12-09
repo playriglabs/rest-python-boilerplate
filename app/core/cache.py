@@ -1,6 +1,7 @@
 """Redis cache management."""
+
 import json
-from typing import Any, Optional
+from typing import Any
 
 from redis.asyncio import Redis
 
@@ -14,7 +15,7 @@ class CacheManager:
 
     def __init__(self) -> None:
         """Initialize cache manager."""
-        self.redis: Optional[Redis] = None
+        self.redis: Redis | None = None
 
     async def connect(self) -> None:
         """Connect to Redis."""
@@ -30,7 +31,7 @@ class CacheManager:
         if self.redis:
             await self.redis.close()
 
-    async def get(self, key: str) -> Optional[Any]:
+    async def get(self, key: str) -> Any | None:
         """Get value from cache."""
         if not self.redis:
             return None
@@ -43,13 +44,14 @@ class CacheManager:
         self,
         key: str,
         value: Any,
-        expire: Optional[int] = None,
+        expire: int | None = None,
     ) -> bool:
         """Set value in cache."""
         if not self.redis:
             return False
         serialized = json.dumps(value)
-        return await self.redis.set(key, serialized, ex=expire)
+        result = await self.redis.set(key, serialized, ex=expire)
+        return bool(result) if result is not None else False
 
     async def delete(self, key: str) -> bool:
         """Delete key from cache."""
@@ -61,7 +63,8 @@ class CacheManager:
         """Check if key exists in cache."""
         if not self.redis:
             return False
-        return await self.redis.exists(key) > 0
+        result = await self.redis.exists(key)
+        return bool(result) if result is not None else False
 
 
 cache_manager = CacheManager()
@@ -70,4 +73,3 @@ cache_manager = CacheManager()
 async def get_cache() -> CacheManager:
     """Get cache manager instance."""
     return cache_manager
-

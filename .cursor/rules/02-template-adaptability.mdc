@@ -1,0 +1,321 @@
+---
+description: Template adaptability and generic rules for boilerplate projects
+globs: ["**/*"]
+alwaysApply: true
+priority: 3
+---
+
+# Template Adaptability Rules
+
+## Core Principle
+
+**This is a TEMPLATE/BOILERPLATE project.**
+
+All code, patterns, and rules must be:
+- ✅ **Generic** - Work for any project
+- ✅ **Adaptable** - Easy to customize
+- ✅ **Maintainable** - Clear and consistent
+- ✅ **Documented** - Well explained
+- ❌ **NOT specific** - No hardcoded business logic
+- ❌ **NOT rigid** - Allow flexibility
+
+---
+
+## Code Genericity
+
+### What to Make Generic
+
+**✅ DO:**
+- Use abstract patterns
+- Provide examples
+- Use configuration
+- Make it customizable
+- Document clearly
+
+**❌ DON'T:**
+- Hardcode business logic
+- Assume specific use cases
+- Create rigid structures
+- Make assumptions
+- Skip documentation
+
+### Examples
+
+**✅ Good (Generic):**
+```python
+class BaseRepository(Generic[ModelType]):
+    """Base repository for common CRUD operations."""
+    # Generic implementation
+```
+
+**❌ Bad (Specific):**
+```python
+class UserRepository:
+    """Repository for user management."""
+    # Hardcoded for users only
+```
+
+---
+
+## Pattern Adaptability
+
+### Flexible Patterns
+
+**Patterns should:**
+- Work for various use cases
+- Be easy to extend
+- Support customization
+- Maintain consistency
+- Provide examples
+
+### Pattern Documentation
+
+**When creating patterns:**
+1. Make them generic
+2. Provide examples
+3. Show customization
+4. Document rationale
+5. Update knowledge base
+
+---
+
+## Configuration Over Code
+
+### Prefer Configuration
+
+**✅ DO:**
+- Use environment variables
+- Use JSON configs
+- Make settings configurable
+- Provide defaults
+- Document options
+
+**❌ DON'T:**
+- Hardcode values
+- Assume environments
+- Skip configuration
+- Make it inflexible
+
+### Example
+
+**✅ Good:**
+```python
+class Settings(BaseSettings):
+    DATABASE_URL: str = Field(..., env="DATABASE_URL")
+    REDIS_URL: str = Field(default="redis://localhost:6379/0")
+```
+
+**❌ Bad:**
+```python
+DATABASE_URL = "postgresql+asyncpg://user:pass@localhost/db"
+```
+
+---
+
+## Documentation Requirements
+
+### Template Documentation
+
+**Must document:**
+- How to customize
+- Configuration options
+- Extension points
+- Examples
+- Best practices
+
+### Code Documentation
+
+**Every component should:**
+- Explain purpose
+- Show usage
+- Provide examples
+- Note customization
+- Reference related code
+
+---
+
+## Structure Flexibility
+
+### Maintainable Structure
+
+**Structure should:**
+- Be clear and logical
+- Support growth
+- Allow reorganization
+- Maintain patterns
+- Be well documented
+
+### Customization Points
+
+**Document:**
+- Where to add code
+- How to extend
+- What to customize
+- When to reorganize
+- How to maintain
+
+---
+
+## Rule Adaptability
+
+### Flexible Rules
+
+**Rules should:**
+- Guide, not constrain
+- Allow exceptions
+- Support growth
+- Maintain consistency
+- Be clear
+
+### When to Break Rules
+
+**Acceptable when:**
+- Better solution exists
+- Requirements demand it
+- Team consensus
+- Documented rationale
+- Updated knowledge base
+
+---
+
+## Self-Growth Mechanism
+
+### Evolving Patterns
+
+**Patterns should:**
+- Evolve with project
+- Adapt to needs
+- Improve over time
+- Maintain consistency
+- Be documented
+
+### Knowledge Evolution
+
+**Knowledge base should:**
+- Grow with project
+- Reflect current state
+- Document evolution
+- Preserve history
+- Guide future
+
+---
+
+## Template-Specific Guidelines
+
+### For New Projects
+
+**When cloning template:**
+1. Update configuration
+2. Customize structure if needed
+3. Add business logic
+4. Maintain patterns
+5. Update documentation
+
+### For Template Maintenance
+
+**When updating template:**
+1. Keep it generic
+2. Add examples
+3. Document changes
+4. Maintain compatibility
+5. Update knowledge base
+
+---
+
+## Consistency vs Flexibility
+
+### Balance
+
+**Maintain:**
+- Consistent patterns
+- Clear structure
+- Good documentation
+- Flexible implementation
+- Adaptable design
+
+**Allow:**
+- Customization
+- Extension
+- Reorganization
+- Innovation
+- Evolution
+
+---
+
+## Examples
+
+### Generic Service Pattern
+
+```python
+class BaseService(Generic[T]):
+    """Generic service pattern."""
+    
+    @staticmethod
+    async def create(db: AsyncSession, data: CreateSchema) -> T:
+        """Create new entity."""
+        # Generic implementation
+        pass
+```
+
+### Configurable Feature
+
+```python
+class Settings(BaseSettings):
+    """Configurable settings."""
+    
+    FEATURE_X_ENABLED: bool = Field(default=False)
+    FEATURE_X_CONFIG: dict = Field(default_factory=dict)
+```
+
+### Extensible Structure
+
+```python
+# Base class for extension
+class BaseHandler:
+    """Base handler for extension."""
+    pass
+
+# Custom implementation
+class CustomHandler(BaseHandler):
+    """Custom handler implementation."""
+    pass
+```
+
+---
+
+## Checklist
+
+### Before Adding Code
+
+- [ ] Is it generic?
+- [ ] Is it configurable?
+- [ ] Is it documented?
+- [ ] Is it adaptable?
+- [ ] Does it maintain patterns?
+
+### After Adding Code
+
+- [ ] Updated knowledge base?
+- [ ] Added examples?
+- [ ] Documented customization?
+- [ ] Maintained consistency?
+- [ ] Thought about template users?
+
+---
+
+## Summary
+
+**Template Adaptability Principles:**
+
+1. ✅ Make it generic
+2. ✅ Make it configurable
+3. ✅ Make it documented
+4. ✅ Make it adaptable
+5. ✅ Make it maintainable
+
+**Remember:**
+- This is a template
+- Users will customize
+- Patterns should guide
+- Code should be flexible
+- Documentation is critical

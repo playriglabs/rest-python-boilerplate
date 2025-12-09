@@ -1,4 +1,5 @@
 """Celery application configuration."""
+
 from celery import Celery
 
 from app.config import get_settings
@@ -35,4 +36,3 @@ celery_app.conf.beat_schedule = {
     #     "schedule": 300.0,  # 5 minutes in seconds
     # },
 }
-

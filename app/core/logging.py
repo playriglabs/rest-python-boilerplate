@@ -1,4 +1,5 @@
 """Logging configuration."""
+
 import logging
 import sys
 from typing import Any
@@ -20,8 +21,9 @@ class InterceptHandler(logging.Handler):
         except ValueError:
             level = record.levelno
 
-        frame, depth = logging.currentframe(), 2
-        while frame and frame.f_code.co_filename == logging.__file__:
+        frame: Any = logging.currentframe()
+        depth = 2
+        while frame is not None and frame.f_code.co_filename == logging.__file__:
             frame = frame.f_back
             depth += 1
 
@@ -41,4 +43,3 @@ def setup_logging() -> None:
         logging.getLogger(name).propagate = True
 
     logger.configure(handlers=[{"sink": sys.stdout, "serialize": settings.LOG_FORMAT == "json"}])
-

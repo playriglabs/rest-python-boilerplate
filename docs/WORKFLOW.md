@@ -3,10 +3,12 @@
 ## Branch Strategy
 
 ### Main Branches
+
 - `main` - Production-ready code
 - `develop` - Integration branch for features
 
 ### Supporting Branches
+
 - `feature/*` - New features
 - `bugfix/*` - Bug fixes
 - `hotfix/*` - Urgent production fixes
@@ -17,11 +19,13 @@
 ### Starting New Work
 
 1. **Create Issue**
+
    ```bash
    # Create issue in GitLab first, note the issue number
    ```
 
 2. **Create Branch**
+
    ```bash
    git checkout develop
    git pull origin develop
@@ -29,6 +33,7 @@
    ```
 
 3. **Configure Commit Template**
+
    ```bash
    git config commit.template .gitmessage
    ```
@@ -36,6 +41,7 @@
 ### Development Cycle
 
 1. **Make Changes**
+
    ```bash
    # Make your changes
    git add .
@@ -44,12 +50,14 @@
    ```
 
 2. **Keep Updated**
+
    ```bash
    git fetch origin
    git rebase origin/develop
    ```
 
 3. **Push Changes**
+
    ```bash
    git push origin feature/123-feature-name
    ```
@@ -63,6 +71,7 @@
    - Add labels
 
 2. **Address Feedback**
+
    ```bash
    # Make requested changes
    git add .
@@ -71,6 +80,7 @@
    ```
 
 3. **Squash Commits (if needed)**
+
    ```bash
    git rebase -i origin/develop
    # Squash/fixup commits
@@ -80,7 +90,8 @@
 ## Commit Guidelines
 
 ### Format
-```
+
+```text
 <type>(<scope>): <subject>
 
 <body>
@@ -89,6 +100,7 @@
 ```
 
 ### Types
+
 - `feat`: New feature
 - `fix`: Bug fix
 - `docs`: Documentation
@@ -102,6 +114,7 @@
 - `revert`: Revert commit
 
 ### Examples
+
 ```bash
 feat(auth): add JWT authentication
 
@@ -123,6 +136,7 @@ Fixes #456
 ## Code Review Checklist
 
 ### For Authors
+
 - [ ] Code follows style guidelines
 - [ ] Tests added/updated
 - [ ] Documentation updated
@@ -132,6 +146,7 @@ Fixes #456
 - [ ] Breaking changes documented
 
 ### For Reviewers
+
 - [ ] Code is readable and maintainable
 - [ ] Logic is correct
 - [ ] Edge cases handled
@@ -143,6 +158,7 @@ Fixes #456
 ## Release Process
 
 1. **Create Release Branch**
+
    ```bash
    git checkout develop
    git pull origin develop
@@ -155,6 +171,7 @@ Fixes #456
    - Final testing
 
 3. **Merge to Main**
+
    ```bash
    git checkout main
    git merge --no-ff release/v1.0.0
@@ -163,6 +180,7 @@ Fixes #456
    ```
 
 4. **Merge Back to Develop**
+
    ```bash
    git checkout develop
    git merge --no-ff release/v1.0.0
@@ -172,6 +190,7 @@ Fixes #456
 ## Hotfix Process
 
 1. **Create Hotfix Branch**
+
    ```bash
    git checkout main
    git pull origin main
@@ -179,6 +198,7 @@ Fixes #456
    ```
 
 2. **Fix and Test**
+
    ```bash
    # Make fix
    git add .
@@ -186,12 +206,13 @@ Fixes #456
    ```
 
 3. **Merge to Main and Develop**
+
    ```bash
    git checkout main
    git merge --no-ff hotfix/critical-bug
    git tag -a v1.0.1 -m "Hotfix 1.0.1"
    git push origin main --tags
-   
+
    git checkout develop
    git merge --no-ff hotfix/critical-bug
    git push origin develop
@@ -200,6 +221,7 @@ Fixes #456
 ## Best Practices
 
 ### Do's
+
 - ✅ Write descriptive commit messages
 - ✅ Keep commits atomic and focused
 - ✅ Write tests for new code
@@ -209,6 +231,7 @@ Fixes #456
 - ✅ Review your own code first
 
 ### Don'ts
+
 - ❌ Commit directly to main/develop
 - ❌ Push broken code
 - ❌ Commit secrets or credentials
@@ -220,12 +243,14 @@ Fixes #456
 ## CI/CD Pipeline
 
 ### Stages
+
 1. **Lint** - Code quality checks
 2. **Test** - Run test suites
 3. **Build** - Build artifacts
 4. **Deploy** - Deploy to environments
 
 ### Pipeline Triggers
+
 - Push to any branch: Lint + Test
 - Push to develop: Lint + Test + Build + Deploy to Staging
 - Push to main: Lint + Test + Build + Manual Deploy to Production
@@ -233,14 +258,16 @@ Fixes #456
 ## Environment Variables
 
 ### Required Variables
+
 ```bash
-DATABASE_URL=postgresql://user:pass@host:5432/db
+DATABASE_URL=postgresql+asyncpg://user:pass@host:5432/db
 REDIS_URL=redis://host:6379/0
 SECRET_KEY=your-secret-key
 API_KEY=your-api-key
 ```
 
 ### CI/CD Variables (GitLab)
+
 - `CI_REGISTRY_USER`
 - `CI_REGISTRY_PASSWORD`
 - `STAGING_WEBHOOK_URL`
@@ -273,4 +300,3 @@ git commit --amend
 # Interactive rebase
 git rebase -i HEAD~3
 ```
-

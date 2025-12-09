@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - 2024-01-01
 
 ### Added
+
 - Initial project template
 - FastAPI application structure
 - SQLAlchemy async ORM integration
@@ -35,18 +36,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Cursor IDE rules for development
 
 ### Changed
+
 - N/A
 
 ### Deprecated
+
 - N/A
 
 ### Removed
+
 - N/A
 
 ### Fixed
+
 - N/A
 
 ### Security
+
 - JWT token-based authentication
 - Password hashing with bcrypt
 - CORS configuration
@@ -54,4 +60,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [unreleased]: https://gitlab.com/username/project/compare/v0.1.0...HEAD
 [0.1.0]: https://gitlab.com/username/project/releases/tag/v0.1.0
-

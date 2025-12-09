@@ -15,7 +15,7 @@ RESTful API backend built with FastAPI, SQLAlchemy, and PostgreSQL.
 
 ## Project Structure
 
-```
+```text
 .
 ├── src/
 │   ├── api/              # API endpoints
@@ -48,40 +48,46 @@ RESTful API backend built with FastAPI, SQLAlchemy, and PostgreSQL.
 ### Installation
 
 1. Clone repository:
+
 ```bash
 git clone <repository-url>
 cd rest-python-backend-boilerplate
 ```
 
-2. Create virtual environment:
+1. Create virtual environment:
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 ```
 
-3. Install dependencies:
+1. Install dependencies:
+
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Create `.env` file:
+1. Create `.env` file:
+
 ```bash
 cp .env.example .env
 # Edit .env with your configuration
 ```
 
-5. Run database migrations:
+1. Run database migrations:
+
 ```bash
 alembic upgrade head
 ```
 
-6. Start server:
+1. Start server:
+
 ```bash
 python -m app.main
 ```
 
-API available at: http://localhost:8000
-Documentation: http://localhost:8000/docs
+API available at: <http://localhost:8000>
+Documentation: <http://localhost:8000/docs>
 
 ## Development
 
@@ -133,18 +139,22 @@ Environment variables in `.env`:
 ## API Documentation
 
 Interactive API documentation available at:
+
 - Swagger UI: `/docs`
 - ReDoc: `/redoc`
 
 ## Testing
 
 ### Unit Tests
+
 Located in `tests/unit/`, test individual components in isolation.
 
 ### Integration Tests
+
 Located in `tests/integration/`, test component interactions.
 
 ### Running Tests
+
 ```bash
 pytest -v                    # Verbose output
 pytest -k test_security     # Run specific tests
@@ -179,4 +189,3 @@ See [WORKFLOW.md](../WORKFLOW.md) for development workflow.
 ## License
 
 MIT License
-

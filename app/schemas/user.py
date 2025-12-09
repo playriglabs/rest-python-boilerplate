@@ -1,4 +1,5 @@
 """User schemas."""
+
 from datetime import datetime
 
 from pydantic import BaseModel, EmailStr
@@ -38,4 +39,3 @@ class UserResponse(UserBase):
         """Pydantic config."""
 
         from_attributes = True
-

@@ -1,0 +1,301 @@
+---
+description: Exploration and knowledge base rules
+globs: ["**/*"]
+alwaysApply: true
+priority: 2
+---
+
+# Exploration & Knowledge Base Rules
+
+## Mandatory Exploration
+
+### Before ANY Action
+
+**You MUST:**
+
+1. **Search the codebase** for related code:
+   ```python
+   codebase_search("How does X work?")
+   grep("pattern", path="app/")
+   ```
+
+2. **Read knowledge base** files:
+   ```python
+   read_file(".cursor/knowledge/architecture.md")
+   read_file(".cursor/knowledge/patterns.md")
+   read_file(".cursor/knowledge/decisions.md")
+   read_file(".cursor/knowledge/issues.md")
+   read_file(".cursor/knowledge/project-context.md")
+   ```
+
+3. **Check existing patterns:**
+   - Look for similar implementations
+   - Understand current conventions
+   - Review related files
+
+4. **Understand context:**
+   - Why code exists
+   - How it's used
+   - Dependencies
+   - Impact of changes
+
+### Exploration Checklist
+
+Before making changes:
+- [ ] Searched codebase for related code
+- [ ] Read relevant knowledge base files
+- [ ] Checked existing patterns
+- [ ] Understood dependencies
+- [ ] Reviewed similar implementations
+- [ ] Checked for related issues
+
+---
+
+## Knowledge Base Reading
+
+### When to Read Knowledge Base
+
+**ALWAYS read before:**
+- Starting new work
+- Making architectural decisions
+- Adding new features
+- Solving problems
+- Refactoring code
+
+### Which Files to Read
+
+**For architecture questions:**
+- `.cursor/knowledge/architecture.md`
+
+**For code patterns:**
+- `.cursor/knowledge/patterns.md`
+
+**For decisions:**
+- `.cursor/knowledge/decisions.md`
+
+**For problems:**
+- `.cursor/knowledge/issues.md`
+
+**For project context:**
+- `.cursor/knowledge/project-context.md`
+
+---
+
+## Knowledge Base Updates
+
+### When to Update
+
+**Update knowledge base when:**
+- Making architectural decisions
+- Creating new patterns
+- Solving complex problems
+- Discovering issues
+- Making important changes
+- Learning new information
+
+### How to Update
+
+1. **Identify relevant file:**
+   - Architecture → `architecture.md`
+   - Patterns → `patterns.md`
+   - Decisions → `decisions.md`
+   - Issues → `issues.md`
+   - Context → `project-context.md`
+
+2. **Add information:**
+   - Use clear structure
+   - Include examples
+   - Add dates
+   - Reference files
+
+3. **Maintain format:**
+   - Follow existing structure
+   - Use consistent style
+   - Add to appropriate section
+
+### Update Format
+
+```markdown
+## New Section/Item
+
+**Date:** YYYY-MM-DD
+
+### Description
+Clear description of what was added/changed.
+
+### Example
+[Code or usage example]
+
+### Rationale
+Why this was done.
+
+### Related Files
+- `path/to/file.py`
+```
+
+---
+
+## Exploration Tools
+
+### Codebase Search
+```python
+# Semantic search
+codebase_search("How does authentication work?")
+codebase_search("Where is user creation handled?")
+```
+
+### Pattern Search
+```python
+# Find patterns
+grep("class.*Service", path="app/services")
+grep("async def.*create", path="app/api")
+```
+
+### File Reading
+```python
+# Read specific files
+read_file("app/core/database.py")
+read_file("app/api/v1/users.py")
+```
+
+### Directory Exploration
+```python
+# Explore structure
+list_dir("app/services")
+glob_file_search("**/*service*.py")
+```
+
+---
+
+## Knowledge Base Structure
+
+```
+.cursor/knowledge/
+├── architecture.md      # System design, structure
+├── patterns.md          # Code patterns, conventions
+├── decisions.md         # Architecture decisions
+├── issues.md           # Problems and solutions
+└── project-context.md  # Project-specific info
+```
+
+### File Purposes
+
+**architecture.md:**
+- System design
+- Component structure
+- Data flow
+- Technology choices
+
+**patterns.md:**
+- Code patterns
+- Implementation examples
+- Best practices
+- Common solutions
+
+**decisions.md:**
+- Why decisions were made
+- Alternatives considered
+- Impact analysis
+- Decision log
+
+**issues.md:**
+- Known problems
+- Solutions
+- Workarounds
+- Troubleshooting
+
+**project-context.md:**
+- Project overview
+- Technology stack
+- Workflow
+- Customization guide
+
+---
+
+## Enforcement
+
+### Violation Detection
+
+**Signs of insufficient exploration:**
+- Making changes without understanding context
+- Not checking for existing patterns
+- Ignoring knowledge base
+- Breaking consistency
+- Repeating mistakes
+
+### Corrective Actions
+
+If exploration was skipped:
+1. Stop current work
+2. Perform proper exploration
+3. Read knowledge base
+4. Understand context
+5. Then proceed
+
+---
+
+## Best Practices
+
+### Effective Exploration
+
+1. **Start broad, then narrow:**
+   - Search semantically first
+   - Then look at specific files
+   - Finally read implementation
+
+2. **Use multiple tools:**
+   - Codebase search for concepts
+   - Grep for patterns
+   - Read files for details
+
+3. **Check knowledge base early:**
+   - Read before coding
+   - Reference while coding
+   - Update after coding
+
+4. **Document as you go:**
+   - Update knowledge immediately
+   - Don't wait until end
+   - Keep it current
+
+---
+
+## Template-Specific Rules
+
+### For Template Projects
+
+**Remember:**
+- This is a template/boilerplate
+- Code should be generic
+- Patterns should be adaptable
+- Documentation is critical
+
+**When exploring:**
+- Look for template patterns
+- Understand customization points
+- Check for hardcoded values
+- Verify adaptability
+
+**When updating knowledge:**
+- Document template-specific info
+- Note customization points
+- Explain adaptability
+- Provide examples
+
+---
+
+## Summary
+
+**Golden Rules:**
+1. ✅ Always explore before acting
+2. ✅ Always read knowledge base
+3. ✅ Always update knowledge base
+4. ✅ Always maintain consistency
+5. ✅ Always think template adaptability
+
+**Never:**
+- ❌ Skip exploration
+- ❌ Ignore knowledge base
+- ❌ Forget to update knowledge
+- ❌ Break patterns
+- ❌ Hardcode template-specific logic

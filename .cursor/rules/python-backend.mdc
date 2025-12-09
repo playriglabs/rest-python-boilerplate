@@ -1,13 +1,14 @@
 ---
 description: Rules for Python backend development with FastAPI
-globs: ["src/**/*.py", "tests/**/*.py"]
+globs: ["app/**/*.py", "tests/**/*.py"]
 alwaysApply: true
+priority: 5
 ---
 
 # Python Backend Development Rules
 
 ## Import Standards
-- Use absolute imports (from src.module import x)
+- Use absolute imports (from app.module import x)
 - Never use relative imports
 - Group imports: stdlib, third-party, local
 - Use isort for import ordering
@@ -94,4 +95,3 @@ alwaysApply: true
 - Provide defaults where appropriate
 - Document all config options
 - Use .env for local development
-

@@ -1,5 +1,6 @@
 """Base repository."""
-from typing import Any, Generic, Optional, TypeVar
+
+from typing import Any, Generic, TypeVar
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -16,9 +17,10 @@ class BaseRepository(Generic[ModelType]):
         """Initialize repository."""
         self.model = model
 
-    async def get(self, db: AsyncSession, id: Any) -> Optional[ModelType]:
+    async def get(self, db: AsyncSession, id: Any) -> ModelType | None:
         """Get record by ID."""
-        result = await db.execute(select(self.model).where(self.model.id == id))
+        # Type ignore needed because ModelType is generic
+        result = await db.execute(select(self.model).where(self.model.id == id))  # type: ignore[attr-defined]
         return result.scalar_one_or_none()
 
     async def get_all(
@@ -54,11 +56,11 @@ class BaseRepository(Generic[ModelType]):
 
     async def delete(self, db: AsyncSession, id: Any) -> bool:
         """Delete record by ID."""
-        result = await db.execute(select(self.model).where(self.model.id == id))
+        # Type ignore needed because ModelType is generic
+        result = await db.execute(select(self.model).where(self.model.id == id))  # type: ignore[attr-defined]
         db_obj = result.scalar_one_or_none()
         if db_obj:
             await db.delete(db_obj)
             await db.commit()
             return True
         return False
-
