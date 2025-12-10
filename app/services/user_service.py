@@ -29,13 +29,13 @@ class UserService:
     async def get_user_by_id(db: AsyncSession, user_id: int) -> User | None:
         """Get user by ID."""
         result = await db.execute(select(User).where(User.id == user_id))
-        return result.scalar_one_or_none()
+        return result.scalar_one_or_none()  # type: ignore
 
     @staticmethod
     async def get_user_by_email(db: AsyncSession, email: str) -> User | None:
         """Get user by email."""
         result = await db.execute(select(User).where(User.email == email))
-        return result.scalar_one_or_none()
+        return result.scalar_one_or_none()  # type: ignore
 
     @staticmethod
     async def authenticate_user(

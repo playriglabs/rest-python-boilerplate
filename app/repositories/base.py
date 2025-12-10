@@ -20,7 +20,7 @@ class BaseRepository(Generic[ModelType]):
     async def get(self, db: AsyncSession, id: Any) -> ModelType | None:
         """Get record by ID."""
         result = await db.execute(select(self.model).where(self.model.id == id))  # type: ignore[attr-defined]
-        return result.scalar_one_or_none()
+        return result.scalar_one_or_none()  # type: ignore
 
     async def get_all(
         self,
@@ -56,7 +56,7 @@ class BaseRepository(Generic[ModelType]):
     async def delete(self, db: AsyncSession, id: Any) -> bool:
         """Delete record by ID."""
         result = await db.execute(select(self.model).where(self.model.id == id))  # type: ignore[attr-defined]
-        db_obj = result.scalar_one_or_none()
+        db_obj = result.scalar_one_or_none()  # type: ignore[assignment]
         if db_obj:
             await db.delete(db_obj)
             await db.commit()
