@@ -78,8 +78,7 @@ repos:
     - types-redis
     args:
     - --ignore-missing-imports
-    - --install-types
-    - --non-interactive
+    - --exclude=^(alembic/|migrations/|tests/|build/|dist/|\.venv/|venv/)
     exclude: ^tests/
 
   # Security checks

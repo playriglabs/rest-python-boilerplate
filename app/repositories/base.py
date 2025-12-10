@@ -19,7 +19,6 @@ class BaseRepository(Generic[ModelType]):
 
     async def get(self, db: AsyncSession, id: Any) -> ModelType | None:
         """Get record by ID."""
-        # Type ignore needed because ModelType is generic
         result = await db.execute(select(self.model).where(self.model.id == id))  # type: ignore[attr-defined]
         return result.scalar_one_or_none()
 
@@ -56,7 +55,6 @@ class BaseRepository(Generic[ModelType]):
 
     async def delete(self, db: AsyncSession, id: Any) -> bool:
         """Delete record by ID."""
-        # Type ignore needed because ModelType is generic
         result = await db.execute(select(self.model).where(self.model.id == id))  # type: ignore[attr-defined]
         db_obj = result.scalar_one_or_none()
         if db_obj:
